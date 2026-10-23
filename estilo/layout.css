@@ -123,43 +123,30 @@ section:has(> article) > h3 {
 
 /* Especificidad: 002 */
 main form {
-    display: flex;
-    flex-direction: column;
-    gap: 1em;
+    width: 40em;
+    max-width: 100%;
 }
 
 /* Especificidad: 002 */
 form > fieldset {
     display: flex;
     flex-direction: column;
-    gap: 1em;
-}
-
-/* Especificidad: 002 */
-fieldset > p {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.5em 1em;
-    margin: 0;
-}
-
-/* Especificidad: 002 */
-fieldset > fieldset {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.5em 1em;
+    align-items: flex-start;
+    gap: 0.5em;
 }
 
 /* Especificidad: 003 */
-fieldset > p > label {
-    flex: 1 1 20em;
+form > fieldset > fieldset {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5em 1em;
+    border: none;
 }
 
-/* Especificidad: 003, 003, 003 */
-fieldset > p > input, fieldset > p > select, fieldset > p > textarea {
-    flex: 0 1 15em;
+/* Especificidad: 003 */
+form > fieldset > button {
+    align-self: center;
 }
 
 /* ----------- Adaptabilidad: tabletas ----------- */
