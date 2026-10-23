@@ -1,0 +1,127 @@
+<!DOCTYPE HTML>
+
+<html lang="es">
+<head>
+    <!-- Datos que describen el documento -->
+    <meta charset="UTF-8" />
+    <title>LaVuelta2026:Ciclista</title>
+
+    <meta name="author" content="Samuel García García" />
+    <meta name="description" content="Documento ciclista.html del proyecto LaVuelta2026" />
+    
+    <meta name ="viewport" content ="width=device-width, initial-scale=1.0" />
+
+    <!--Enlace a las hojas de estilo-->
+    <link rel="icon" href="multimedia/favicon.png" />
+    <link rel="stylesheet" type="text/css" href="estilo/estilo.css" />
+    <link rel="stylesheet" type="text/css" href="estilo/layout.css" />
+</head>
+
+<body>
+    <header>
+        <h1><a href="index.html" title="Página de inicio del proyecto LaVuelta2026">LaVuelta2026</a></h1>
+        <nav>
+            <a href="index.html" title="Página de inicio del proyecto LaVuelta2026">Inicio</a>
+            <a href="ciclista.html" aria-current="page" title="Información sobre el ciclista">Ciclista</a>
+            <a href="equipo.html" title="Información sobre el equipo del ciclista">Equipo</a>
+            <a href="etapa.html" title="Información sobre la etapa">Etapa</a>
+            <a href="meteorologia.html" title="Información meteorológica de la etapa">Meteorología</a>
+            <a href="clasificaciones.html" title="Clasificaciones de La Vuelta 2026">Clasificaciones</a>
+            <a href="juegos.html" title="Juego de preguntas sobre la etapa">Juegos</a>
+            <a href="ayuda.html" title="Ayuda sobre el uso del proyecto LaVuelta2026">Ayuda</a>
+        </nav>
+    </header>
+
+    <nav aria-label="migas">
+        <ol>
+            <li><a href="index.html" title="Página de inicio del proyecto LaVuelta2026">Inicio</a></li>
+            <li>&gt;&gt;</li>
+            <li>Ciclista</li>
+        </ol>
+    </nav>
+
+    <main>
+        <h2>Finn Fisher-Black</h2>
+
+        <section>
+            <h3>Datos personales</h3>
+            <ul>
+                <li>Finn Fisher-Black</li>
+                <li><time datetime="2001-12-21">21/12/2001</time></li>
+                <li>Nueva Zelanda</li>
+                <li>Red Bull - BORA - Hansgrohe</li>
+            </ul>
+            <picture>
+                <source media="(max-width: 768px)" srcset="multimedia/fisher-black-movil.png" width="150" height="228" />
+                <source media="(max-width: 1024px)" srcset="multimedia/fisher-black-tablet.png" width="225" height="341" />
+                <img src="multimedia/fisher-black.png" alt="Fotografía del ciclista Finn Fisher-Black con la equipación del Red Bull - BORA - Hansgrohe" width="300" height="455" />
+            </picture>
+        </section>
+
+        <section>
+            <h3>Datos equipos</h3>
+            <ol>
+                <li>Red Bull - BORA - Hansgrohe (2025 - actualidad)</li>
+                <li>UAE Team Emirates (2021 - 2024)</li>
+                <li>Jumbo-Visma Development Team (2020)</li>
+            </ol>
+        </section>
+
+        <section>
+            <h3>Temporada 2025</h3>
+            <table>
+                <caption>Resultados de Finn Fisher-Black en la temporada 2025</caption>
+                <thead>
+                    <tr>
+                        <th id="datos" scope="col">Datos</th>
+                        <th id="resultados" scope="col">Resultados</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th id="victorias" scope="row">Victorias</th>
+                        <td headers="victorias resultados">1</td>
+                    </tr>
+                    <tr>
+                        <th id="podios" scope="row">Podios</th>
+                        <td headers="podios resultados">5</td>
+                    </tr>
+                    <tr>
+                        <th id="podiosetapa" scope="row">Podios de etapa</th>
+                        <td headers="podiosetapa resultados">3</td>
+                    </tr>
+                    <tr>
+                        <th id="tdu" scope="row">Puesto final Tour Down Under</th>
+                        <td headers="tdu resultados">3</td>
+                    </tr>
+                    <tr>
+                        <th id="uae" scope="row">Puesto final UAE Tour</th>
+                        <td headers="uae resultados">6</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section>
+            <h3>Multimedia</h3>
+            <p>Equipo <a href="https://www.lavuelta.es/es/equipo/RBH/red-bull-bora-hansgrohe" title="Página del equipo en la web oficial de La Vuelta">Red Bull - BORA - Hansgrohe</a> en la Vuelta Ciclista a España 2026.</p>
+            <video controls poster="multimedia/redbull-poster.png">
+                <source src="multimedia/redbull.mp4" type="video/mp4" />
+                <source src="multimedia/redbull.webm" type="video/webm" />
+            </video>
+            <audio controls>
+                <source src="multimedia/redbull.mp3" type="audio/mpeg" />
+                <source src="multimedia/redbull.wav" type="audio/wav" />
+            </audio>
+        </section>
+
+
+    </main>
+    <footer>
+        <p>Samuel García García</p>
+        <address>
+            <a href="mailto:UO307097@uniovi.es">UO307097@uniovi.es</a>
+        </address>
+    </footer>
+</body>
+</html>

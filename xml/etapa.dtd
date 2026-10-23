@@ -1,0 +1,65 @@
+<!ELEMENT etapa (nombre, numero, longitud, fecha, tiempoGanador, velocidadMedia, desnivel, salida, meta, referencias, fotografias, videos, podcasts, hitos, puntos, clasificacionEtapa, clasificacionGeneral, clasificacionEquipos)>
+<!ATTLIST etapa tipo (llana | montaña | contrarreloj-individual | contrarreloj-equipos | media-montaña) #REQUIRED>
+
+<!ELEMENT nombre (#PCDATA)>
+<!ELEMENT numero (#PCDATA)>
+<!ELEMENT longitud (#PCDATA)>
+<!ATTLIST longitud unidades CDATA #REQUIRED>
+<!ELEMENT fecha (#PCDATA)>
+<!ELEMENT tiempoGanador (#PCDATA)>
+<!ELEMENT velocidadMedia (#PCDATA)>
+<!ATTLIST velocidadMedia unidades CDATA #REQUIRED>
+<!ELEMENT desnivel (#PCDATA)>
+<!ATTLIST desnivel unidades CDATA #REQUIRED>
+
+<!ELEMENT salida (lugar, coordenadas)>
+<!ELEMENT meta (lugar, coordenadas)>
+<!ELEMENT lugar (#PCDATA)>
+
+<!ELEMENT coordenadas (longitudGeo, latitud, altitud)>
+<!ELEMENT longitudGeo (#PCDATA)>
+<!ATTLIST longitudGeo unidades CDATA #REQUIRED>
+<!ELEMENT latitud (#PCDATA)>
+<!ATTLIST latitud unidades CDATA #REQUIRED>
+<!ELEMENT altitud (#PCDATA)>
+<!ATTLIST altitud unidades CDATA #REQUIRED>
+
+<!ELEMENT referencias (referencia, referencia, referencia+)>
+<!ELEMENT referencia (#PCDATA)>
+
+<!ELEMENT fotografias (fotografia, (fotografia, (fotografia, (fotografia, fotografia?)?)?)?)>
+<!ELEMENT fotografia EMPTY>
+<!ATTLIST fotografia archivo CDATA #REQUIRED>
+
+<!ELEMENT videos (video, (video, video?)?)>
+<!ELEMENT video EMPTY>
+<!ATTLIST video archivo CDATA #REQUIRED>
+
+<!ELEMENT podcasts (podcast, (podcast, podcast?)?)>
+<!ELEMENT podcast EMPTY>
+<!ATTLIST podcast archivo CDATA #REQUIRED>
+
+<!ELEMENT hitos (hito+)>
+<!ELEMENT hito (nombre, coordenadas, distancia)>
+<!ATTLIST hito
+    tipo (puerto | sprint-intermedio | sprint-bonificado) #REQUIRED
+    categoria (primera | segunda | tercera | especial | bonificado) #IMPLIED>
+
+<!ELEMENT puntos (punto*)>
+<!ELEMENT punto (nombre?, coordenadas, distancia)>
+
+<!ELEMENT distancia (#PCDATA)>
+<!ATTLIST distancia unidades CDATA #REQUIRED>
+
+<!ELEMENT clasificacionEtapa (clasificado, clasificado, clasificado)>
+<!ELEMENT clasificacionGeneral (clasificado, clasificado, clasificado)>
+<!ELEMENT clasificado (corredor, equipo, (tiempo | diferencia))>
+<!ATTLIST clasificado posicion CDATA #REQUIRED>
+<!ELEMENT corredor (#PCDATA)>
+<!ELEMENT equipo (#PCDATA)>
+<!ELEMENT tiempo (#PCDATA)>
+<!ELEMENT diferencia (#PCDATA)>
+
+<!ELEMENT clasificacionEquipos (equipoClasificado, equipoClasificado, equipoClasificado)>
+<!ELEMENT equipoClasificado (equipo, (tiempo | diferencia))>
+<!ATTLIST equipoClasificado posicion CDATA #REQUIRED>

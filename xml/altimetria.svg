@@ -1,0 +1,71 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" version="2.0" width="1000" height="600">
+  <rect x="0" y="0" width="1000" height="600" fill="white" stroke-width="0" stroke="white" />
+  <text x="80" y="30" font-family="Verdana" font-size="20" style="font-weight: bold">Etapa 15: Palma del Río a Córdoba (110.2 km)</text>
+  <polyline points="80.0,540.0 80.0,517.3 106.4,517.3 130.3,517.3 158.3,514.8 185.4,509.4 211.8,514.4 238.1,506.9 263.7,477.0 290.0,474.1 316.4,406.4 342.7,368.6 355.5,354.6 374.7,355.7 410.6,359.6 446.5,345.2 483.3,387.4 516.0,377.6 548.7,386.3 580.7,396.0 611.8,448.9 643.8,403.6 666.9,351.0 680.5,374.0 706.9,400.7 732.4,400.0 784.3,378.0 836.2,450.0 887.3,493.2 940.0,505.4 960.0,504.7 960.0,540.0 80.0,540.0" stroke="saddlebrown" stroke-width="2" fill="burlywood" />
+  <line x1="80" y1="540.0" x2="960" y2="540.0" stroke="lightgray" stroke-width="1" />
+  <text x="20" y="540.0" font-family="Verdana" font-size="12" style="none">0 m</text>
+  <line x1="80" y1="468.0" x2="960" y2="468.0" stroke="lightgray" stroke-width="1" />
+  <text x="20" y="468.0" font-family="Verdana" font-size="12" style="none">200 m</text>
+  <line x1="80" y1="396.0" x2="960" y2="396.0" stroke="lightgray" stroke-width="1" />
+  <text x="20" y="396.0" font-family="Verdana" font-size="12" style="none">400 m</text>
+  <line x1="80" y1="324.0" x2="960" y2="324.0" stroke="lightgray" stroke-width="1" />
+  <text x="20" y="324.0" font-family="Verdana" font-size="12" style="none">600 m</text>
+  <line x1="80" y1="252.0" x2="960" y2="252.0" stroke="lightgray" stroke-width="1" />
+  <text x="20" y="252.0" font-family="Verdana" font-size="12" style="none">800 m</text>
+  <line x1="80" y1="180.0" x2="960" y2="180.0" stroke="lightgray" stroke-width="1" />
+  <text x="20" y="180.0" font-family="Verdana" font-size="12" style="none">1000 m</text>
+  <line x1="80.0" y1="540.0" x2="80.0" y2="546.0" stroke="black" stroke-width="1" />
+  <text x="80.0" y="562.0" font-family="Verdana" font-size="12" style="text-anchor: middle">0</text>
+  <line x1="159.9" y1="540.0" x2="159.9" y2="546.0" stroke="black" stroke-width="1" />
+  <text x="159.9" y="562.0" font-family="Verdana" font-size="12" style="text-anchor: middle">10</text>
+  <line x1="239.7" y1="540.0" x2="239.7" y2="546.0" stroke="black" stroke-width="1" />
+  <text x="239.7" y="562.0" font-family="Verdana" font-size="12" style="text-anchor: middle">20</text>
+  <line x1="319.6" y1="540.0" x2="319.6" y2="546.0" stroke="black" stroke-width="1" />
+  <text x="319.6" y="562.0" font-family="Verdana" font-size="12" style="text-anchor: middle">30</text>
+  <line x1="399.4" y1="540.0" x2="399.4" y2="546.0" stroke="black" stroke-width="1" />
+  <text x="399.4" y="562.0" font-family="Verdana" font-size="12" style="text-anchor: middle">40</text>
+  <line x1="479.3" y1="540.0" x2="479.3" y2="546.0" stroke="black" stroke-width="1" />
+  <text x="479.3" y="562.0" font-family="Verdana" font-size="12" style="text-anchor: middle">50</text>
+  <line x1="559.1" y1="540.0" x2="559.1" y2="546.0" stroke="black" stroke-width="1" />
+  <text x="559.1" y="562.0" font-family="Verdana" font-size="12" style="text-anchor: middle">60</text>
+  <line x1="639.0" y1="540.0" x2="639.0" y2="546.0" stroke="black" stroke-width="1" />
+  <text x="639.0" y="562.0" font-family="Verdana" font-size="12" style="text-anchor: middle">70</text>
+  <line x1="718.8" y1="540.0" x2="718.8" y2="546.0" stroke="black" stroke-width="1" />
+  <text x="718.8" y="562.0" font-family="Verdana" font-size="12" style="text-anchor: middle">80</text>
+  <line x1="798.7" y1="540.0" x2="798.7" y2="546.0" stroke="black" stroke-width="1" />
+  <text x="798.7" y="562.0" font-family="Verdana" font-size="12" style="text-anchor: middle">90</text>
+  <line x1="878.5" y1="540.0" x2="878.5" y2="546.0" stroke="black" stroke-width="1" />
+  <text x="878.5" y="562.0" font-family="Verdana" font-size="12" style="text-anchor: middle">100</text>
+  <line x1="958.4" y1="540.0" x2="958.4" y2="546.0" stroke="black" stroke-width="1" />
+  <text x="958.4" y="562.0" font-family="Verdana" font-size="12" style="text-anchor: middle">110</text>
+  <text x="960" y="585.0" font-family="Verdana" font-size="12" style="none">km</text>
+  <line x1="80" y1="540.0" x2="960" y2="540.0" stroke="black" stroke-width="2" />
+  <line x1="80" y1="540.0" x2="80" y2="170" stroke="black" stroke-width="2" />
+  <circle cx="80.0" cy="517.3" r="4" fill="red" />
+  <text x="80.0" y="507.3" font-family="Verdana" font-size="12" style="writing-mode: tb; glyph-orientation-vertical: 0; text-anchor: end">Palma del Río (63 m)</text>
+  <circle cx="106.4" cy="517.3" r="4" fill="red" />
+  <text x="106.4" y="507.3" font-family="Verdana" font-size="12" style="writing-mode: tb; glyph-orientation-vertical: 0; text-anchor: end">Urbanización El Baldío (63 m)</text>
+  <circle cx="158.3" cy="514.8" r="4" fill="red" />
+  <text x="158.3" y="504.8" font-family="Verdana" font-size="12" style="writing-mode: tb; glyph-orientation-vertical: 0; text-anchor: end">Mesas del Guadalora (70 m)</text>
+  <circle cx="185.4" cy="509.4" r="4" fill="red" />
+  <text x="185.4" y="499.4" font-family="Verdana" font-size="12" style="writing-mode: tb; glyph-orientation-vertical: 0; text-anchor: end">Moratalla (85 m)</text>
+  <circle cx="211.8" cy="514.4" r="4" fill="red" />
+  <text x="211.8" y="504.4" font-family="Verdana" font-size="12" style="writing-mode: tb; glyph-orientation-vertical: 0; text-anchor: end">Rivero de Posadas (71 m)</text>
+  <circle cx="355.5" cy="354.6" r="4" fill="red" />
+  <text x="355.5" y="344.6" font-family="Verdana" font-size="12" style="writing-mode: tb; glyph-orientation-vertical: 0; text-anchor: end">Puerto de la Forestal (515 m)</text>
+  <circle cx="666.9" cy="351.0" r="4" fill="red" />
+  <text x="666.9" y="341.0" font-family="Verdana" font-size="12" style="writing-mode: tb; glyph-orientation-vertical: 0; text-anchor: end">Puerto Artafi (525 m)</text>
+  <circle cx="680.5" cy="374.0" r="4" fill="red" />
+  <text x="680.5" y="364.0" font-family="Verdana" font-size="12" style="writing-mode: tb; glyph-orientation-vertical: 0; text-anchor: end">El Puerto (461 m)</text>
+  <circle cx="706.9" cy="400.7" r="4" fill="red" />
+  <text x="706.9" y="390.7" font-family="Verdana" font-size="12" style="writing-mode: tb; glyph-orientation-vertical: 0; text-anchor: end">Sprint intermedio (387 m)</text>
+  <circle cx="732.4" cy="400.0" r="4" fill="red" />
+  <text x="732.4" y="390.0" font-family="Verdana" font-size="12" style="writing-mode: tb; glyph-orientation-vertical: 0; text-anchor: end">Campo Alegre (389 m)</text>
+  <circle cx="784.3" cy="378.0" r="4" fill="red" />
+  <text x="784.3" y="368.0" font-family="Verdana" font-size="12" style="writing-mode: tb; glyph-orientation-vertical: 0; text-anchor: end">Torrehoria (450 m)</text>
+  <circle cx="836.2" cy="450.0" r="4" fill="red" />
+  <text x="836.2" y="440.0" font-family="Verdana" font-size="12" style="writing-mode: tb; glyph-orientation-vertical: 0; text-anchor: end">Casilla del Aire (250 m)</text>
+  <circle cx="960.0" cy="504.7" r="4" fill="red" />
+  <text x="960.0" y="494.7" font-family="Verdana" font-size="12" style="writing-mode: tb; glyph-orientation-vertical: 0; text-anchor: end">Córdoba (98 m)</text>
+</svg>

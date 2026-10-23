@@ -1,0 +1,353 @@
+<?xml version='1.0' encoding='utf-8'?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>Etapa 15: Palma del Río a Córdoba</name>
+    <Style id="rojo">
+      <IconStyle>
+        <color>ff0000ff</color>
+      </IconStyle>
+      <LineStyle>
+        <color>ff0000ff</color>
+        <width>5</width>
+      </LineStyle>
+    </Style>
+    <Style id="verde">
+      <IconStyle>
+        <color>ff00ff00</color>
+      </IconStyle>
+      <LineStyle>
+        <color>ff00ff00</color>
+        <width>5</width>
+      </LineStyle>
+    </Style>
+    <Style id="azul">
+      <IconStyle>
+        <color>ffff0000</color>
+      </IconStyle>
+      <LineStyle>
+        <color>ffff0000</color>
+        <width>5</width>
+      </LineStyle>
+    </Style>
+    <Style id="amarillo">
+      <IconStyle>
+        <color>ff00ffff</color>
+      </IconStyle>
+      <LineStyle>
+        <color>ff00ffff</color>
+        <width>5</width>
+      </LineStyle>
+    </Style>
+    <Placemark>
+      <name>Salida: Palma del Río</name>
+      <description>Salida de la etapa</description>
+      <styleUrl>#rojo</styleUrl>
+      <Point>
+        <altitudeMode>clampToGround</altitudeMode>
+        <coordinates>-5.28021,37.69846,63</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Meta: Córdoba</name>
+      <description>Meta de la etapa</description>
+      <styleUrl>#rojo</styleUrl>
+      <Point>
+        <altitudeMode>clampToGround</altitudeMode>
+        <coordinates>-4.77516,37.87954,98</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Puerto de la Forestal</name>
+      <description>Puerto de tercera categoría. Km 34.5</description>
+      <styleUrl>#verde</styleUrl>
+      <Point>
+        <altitudeMode>clampToGround</altitudeMode>
+        <coordinates>-5.08190,37.93832,515</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Puerto Artafi</name>
+      <description>Puerto de tercera categoría. Km 73.5</description>
+      <styleUrl>#verde</styleUrl>
+      <Point>
+        <altitudeMode>clampToGround</altitudeMode>
+        <coordinates>-4.93548,37.94264,525</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Sprint intermedio</name>
+      <description>Sprint. Km 78.5</description>
+      <styleUrl>#azul</styleUrl>
+      <Point>
+        <altitudeMode>clampToGround</altitudeMode>
+        <coordinates>-4.90932,37.93057,387</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Urbanización El Baldío</name>
+      <description>Km 3.3</description>
+      <styleUrl>#amarillo</styleUrl>
+      <Point>
+        <altitudeMode>clampToGround</altitudeMode>
+        <coordinates>-5.28405,37.72493,63</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Punto</name>
+      <description>Km 6.3</description>
+      <styleUrl>#amarillo</styleUrl>
+      <Point>
+        <altitudeMode>clampToGround</altitudeMode>
+        <coordinates>-5.24677,37.73598,63</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Mesas del Guadalora</name>
+      <description>Km 9.8</description>
+      <styleUrl>#amarillo</styleUrl>
+      <Point>
+        <altitudeMode>clampToGround</altitudeMode>
+        <coordinates>-5.22157,37.76739,70</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Moratalla</name>
+      <description>Km 13.2</description>
+      <styleUrl>#amarillo</styleUrl>
+      <Point>
+        <altitudeMode>clampToGround</altitudeMode>
+        <coordinates>-5.19038,37.78878,85</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Rivero de Posadas</name>
+      <description>Km 16.5</description>
+      <styleUrl>#amarillo</styleUrl>
+      <Point>
+        <altitudeMode>clampToGround</altitudeMode>
+        <coordinates>-5.14647,37.79688,71</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Punto</name>
+      <description>Km 19.8</description>
+      <styleUrl>#amarillo</styleUrl>
+      <Point>
+        <altitudeMode>clampToGround</altitudeMode>
+        <coordinates>-5.10433,37.80571,92</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Punto</name>
+      <description>Km 23.0</description>
+      <styleUrl>#amarillo</styleUrl>
+      <Point>
+        <altitudeMode>clampToGround</altitudeMode>
+        <coordinates>-5.10873,37.83781,175</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Punto</name>
+      <description>Km 26.3</description>
+      <styleUrl>#amarillo</styleUrl>
+      <Point>
+        <altitudeMode>clampToGround</altitudeMode>
+        <coordinates>-5.11162,37.87067,183</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Punto</name>
+      <description>Km 29.6</description>
+      <styleUrl>#amarillo</styleUrl>
+      <Point>
+        <altitudeMode>clampToGround</altitudeMode>
+        <coordinates>-5.10773,37.90199,371</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Punto</name>
+      <description>Km 32.9</description>
+      <styleUrl>#amarillo</styleUrl>
+      <Point>
+        <altitudeMode>clampToGround</altitudeMode>
+        <coordinates>-5.09324,37.92640,476</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Punto</name>
+      <description>Km 36.9</description>
+      <styleUrl>#amarillo</styleUrl>
+      <Point>
+        <altitudeMode>clampToGround</altitudeMode>
+        <coordinates>-5.07359,37.94477,512</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Punto</name>
+      <description>Km 41.4</description>
+      <styleUrl>#amarillo</styleUrl>
+      <Point>
+        <altitudeMode>clampToGround</altitudeMode>
+        <coordinates>-5.08134,37.97080,501</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Punto</name>
+      <description>Km 45.9</description>
+      <styleUrl>#amarillo</styleUrl>
+      <Point>
+        <altitudeMode>clampToGround</altitudeMode>
+        <coordinates>-5.07955,37.98988,541</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Punto</name>
+      <description>Km 50.5</description>
+      <styleUrl>#amarillo</styleUrl>
+      <Point>
+        <altitudeMode>clampToGround</altitudeMode>
+        <coordinates>-5.06724,38.00632,424</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Punto</name>
+      <description>Km 54.6</description>
+      <styleUrl>#amarillo</styleUrl>
+      <Point>
+        <altitudeMode>clampToGround</altitudeMode>
+        <coordinates>-5.04552,37.99452,451</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Punto</name>
+      <description>Km 58.7</description>
+      <styleUrl>#amarillo</styleUrl>
+      <Point>
+        <altitudeMode>clampToGround</altitudeMode>
+        <coordinates>-5.01038,37.97579,427</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Punto</name>
+      <description>Km 62.7</description>
+      <styleUrl>#amarillo</styleUrl>
+      <Point>
+        <altitudeMode>clampToGround</altitudeMode>
+        <coordinates>-4.97656,37.96642,400</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Punto</name>
+      <description>Km 66.6</description>
+      <styleUrl>#amarillo</styleUrl>
+      <Point>
+        <altitudeMode>clampToGround</altitudeMode>
+        <coordinates>-4.97017,37.95289,253</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Punto</name>
+      <description>Km 70.6</description>
+      <styleUrl>#amarillo</styleUrl>
+      <Point>
+        <altitudeMode>clampToGround</altitudeMode>
+        <coordinates>-4.95621,37.95114,379</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>El Puerto</name>
+      <description>Km 75.2</description>
+      <styleUrl>#amarillo</styleUrl>
+      <Point>
+        <altitudeMode>clampToGround</altitudeMode>
+        <coordinates>-4.92683,37.94156,461</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Campo Alegre</name>
+      <description>Km 81.7</description>
+      <styleUrl>#amarillo</styleUrl>
+      <Point>
+        <altitudeMode>clampToGround</altitudeMode>
+        <coordinates>-4.89202,37.92202,389</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Torrehoria</name>
+      <description>Km 88.2</description>
+      <styleUrl>#amarillo</styleUrl>
+      <Point>
+        <altitudeMode>clampToGround</altitudeMode>
+        <coordinates>-4.87294,37.90223,450</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Casilla del Aire</name>
+      <description>Km 94.7</description>
+      <styleUrl>#amarillo</styleUrl>
+      <Point>
+        <altitudeMode>clampToGround</altitudeMode>
+        <coordinates>-4.84283,37.90566,250</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Punto</name>
+      <description>Km 101.1</description>
+      <styleUrl>#amarillo</styleUrl>
+      <Point>
+        <altitudeMode>clampToGround</altitudeMode>
+        <coordinates>-4.80306,37.89427,130</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Punto</name>
+      <description>Km 107.7</description>
+      <styleUrl>#amarillo</styleUrl>
+      <Point>
+        <altitudeMode>clampToGround</altitudeMode>
+        <coordinates>-4.77920,37.86987,96</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Recorrido</name>
+      <styleUrl>#rojo</styleUrl>
+      <LineString>
+        <extrude>1</extrude>
+        <tessellate>1</tessellate>
+        <altitudeMode>clampToGround</altitudeMode>
+        <coordinates>
+-5.28021,37.69846,63
+-5.28405,37.72493,63
+-5.24677,37.73598,63
+-5.22157,37.76739,70
+-5.19038,37.78878,85
+-5.14647,37.79688,71
+-5.10433,37.80571,92
+-5.10873,37.83781,175
+-5.11162,37.87067,183
+-5.10773,37.90199,371
+-5.09324,37.92640,476
+-5.08190,37.93832,515
+-5.07359,37.94477,512
+-5.08134,37.97080,501
+-5.07955,37.98988,541
+-5.06724,38.00632,424
+-5.04552,37.99452,451
+-5.01038,37.97579,427
+-4.97656,37.96642,400
+-4.97017,37.95289,253
+-4.95621,37.95114,379
+-4.93548,37.94264,525
+-4.92683,37.94156,461
+-4.90932,37.93057,387
+-4.89202,37.92202,389
+-4.87294,37.90223,450
+-4.84283,37.90566,250
+-4.80306,37.89427,130
+-4.77920,37.86987,96
+-4.77516,37.87954,98
+</coordinates>
+      </LineString>
+    </Placemark>
+  </Document>
+</kml>

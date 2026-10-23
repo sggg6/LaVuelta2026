@@ -1,0 +1,346 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE etapa SYSTEM "etapa.dtd">
+<!-- Etapa 15 de La Vuelta 2026. UO307097: (307097 MOD 21) + 1 = 15 -->
+<etapa tipo="media-montaña">
+    <nombre>Palma del Río a Córdoba</nombre>
+    <numero>15</numero>
+    <!-- Recorrido original de 189,7 km recortado por el protocolo de calor extremo -->
+    <longitud unidades="km">110.2</longitud>
+    <fecha>2026-09-06</fecha>
+    <tiempoGanador>2:35:00</tiempoGanador>
+    <velocidadMedia unidades="km/h">42.7</velocidadMedia>
+    <desnivel unidades="m">1797</desnivel>
+
+    <salida>
+        <lugar>Palma del Río</lugar>
+        <coordenadas>
+            <longitudGeo unidades="grados">-5.28021</longitudGeo>
+            <latitud unidades="grados">37.69846</latitud>
+            <altitud unidades="m">63</altitud>
+        </coordenadas>
+    </salida>
+
+    <meta>
+        <lugar>Córdoba</lugar>
+        <coordenadas>
+            <longitudGeo unidades="grados">-4.77516</longitudGeo>
+            <latitud unidades="grados">37.87954</latitud>
+            <altitud unidades="m">98</altitud>
+        </coordenadas>
+    </meta>
+
+    <referencias>
+        <referencia>https://www.lavuelta.es/es/etapa-15</referencia>
+        <referencia>https://es.wikipedia.org/wiki/Palma_del_Río</referencia>
+        <referencia>https://es.wikipedia.org/wiki/Córdoba_(España)</referencia>
+        <referencia>https://www.esciclismo.com/actualidad/carretera/92912.html</referencia>
+    </referencias>
+
+    <fotografias>
+        <fotografia archivo="../multimedia/salida.jpg"/>
+        <fotografia archivo="../multimedia/meta.jpg"/>
+        <fotografia archivo="../multimedia/puerto.jpg"/>
+    </fotografias>
+
+    <videos>
+        <video archivo="../multimedia/video1.webm"/>
+    </videos>
+
+    <podcasts>
+        <podcast archivo="../multimedia/podcast1.ogg"/>
+    </podcasts>
+
+    <!-- Coordenadas y altitudes: trazado GPS publicado por cyclingstage.com (stage-15-route.kml), recortado en el desvío del km 52 de la etapa acortada.
+         Distancias: los puertos y el sprint usan los km oficiales (Forestal 34,5; Artafi 73,5; sprint 78,5; meta 110,2); en los puntos son aproximadas (interpoladas entre esos hitos) -->
+    <hitos>
+        <hito tipo="puerto" categoria="tercera">
+            <nombre>Puerto de la Forestal</nombre>
+            <coordenadas>
+                <longitudGeo unidades="grados">-5.08190</longitudGeo>
+                <latitud unidades="grados">37.93832</latitud>
+                <altitud unidades="m">515</altitud>
+            </coordenadas>
+            <distancia unidades="km">34.5</distancia>
+        </hito>
+        <hito tipo="puerto" categoria="tercera">
+            <nombre>Puerto Artafi</nombre>
+            <coordenadas>
+                <longitudGeo unidades="grados">-4.93548</longitudGeo>
+                <latitud unidades="grados">37.94264</latitud>
+                <altitud unidades="m">525</altitud>
+            </coordenadas>
+            <distancia unidades="km">73.5</distancia>
+        </hito>
+        <hito tipo="sprint-intermedio">
+            <nombre>Sprint intermedio</nombre>
+            <coordenadas>
+                <longitudGeo unidades="grados">-4.90932</longitudGeo>
+                <latitud unidades="grados">37.93057</latitud>
+                <altitud unidades="m">387</altitud>
+            </coordenadas>
+            <distancia unidades="km">78.5</distancia>
+        </hito>
+    </hitos>
+
+    <puntos>
+        <punto>
+            <nombre>Urbanización El Baldío</nombre>
+            <coordenadas>
+                <longitudGeo unidades="grados">-5.28405</longitudGeo>
+                <latitud unidades="grados">37.72493</latitud>
+                <altitud unidades="m">63</altitud>
+            </coordenadas>
+            <distancia unidades="km">3.3</distancia>
+        </punto>
+        <punto>
+            <coordenadas>
+                <longitudGeo unidades="grados">-5.24677</longitudGeo>
+                <latitud unidades="grados">37.73598</latitud>
+                <altitud unidades="m">63</altitud>
+            </coordenadas>
+            <distancia unidades="km">6.3</distancia>
+        </punto>
+        <punto>
+            <nombre>Mesas del Guadalora</nombre>
+            <coordenadas>
+                <longitudGeo unidades="grados">-5.22157</longitudGeo>
+                <latitud unidades="grados">37.76739</latitud>
+                <altitud unidades="m">70</altitud>
+            </coordenadas>
+            <distancia unidades="km">9.8</distancia>
+        </punto>
+        <punto>
+            <nombre>Moratalla</nombre>
+            <coordenadas>
+                <longitudGeo unidades="grados">-5.19038</longitudGeo>
+                <latitud unidades="grados">37.78878</latitud>
+                <altitud unidades="m">85</altitud>
+            </coordenadas>
+            <distancia unidades="km">13.2</distancia>
+        </punto>
+        <punto>
+            <nombre>Rivero de Posadas</nombre>
+            <coordenadas>
+                <longitudGeo unidades="grados">-5.14647</longitudGeo>
+                <latitud unidades="grados">37.79688</latitud>
+                <altitud unidades="m">71</altitud>
+            </coordenadas>
+            <distancia unidades="km">16.5</distancia>
+        </punto>
+        <punto>
+            <coordenadas>
+                <longitudGeo unidades="grados">-5.10433</longitudGeo>
+                <latitud unidades="grados">37.80571</latitud>
+                <altitud unidades="m">92</altitud>
+            </coordenadas>
+            <distancia unidades="km">19.8</distancia>
+        </punto>
+        <punto>
+            <coordenadas>
+                <longitudGeo unidades="grados">-5.10873</longitudGeo>
+                <latitud unidades="grados">37.83781</latitud>
+                <altitud unidades="m">175</altitud>
+            </coordenadas>
+            <distancia unidades="km">23.0</distancia>
+        </punto>
+        <punto>
+            <coordenadas>
+                <longitudGeo unidades="grados">-5.11162</longitudGeo>
+                <latitud unidades="grados">37.87067</latitud>
+                <altitud unidades="m">183</altitud>
+            </coordenadas>
+            <distancia unidades="km">26.3</distancia>
+        </punto>
+        <punto>
+            <coordenadas>
+                <longitudGeo unidades="grados">-5.10773</longitudGeo>
+                <latitud unidades="grados">37.90199</latitud>
+                <altitud unidades="m">371</altitud>
+            </coordenadas>
+            <distancia unidades="km">29.6</distancia>
+        </punto>
+        <punto>
+            <coordenadas>
+                <longitudGeo unidades="grados">-5.09324</longitudGeo>
+                <latitud unidades="grados">37.92640</latitud>
+                <altitud unidades="m">476</altitud>
+            </coordenadas>
+            <distancia unidades="km">32.9</distancia>
+        </punto>
+        <punto>
+            <coordenadas>
+                <longitudGeo unidades="grados">-5.07359</longitudGeo>
+                <latitud unidades="grados">37.94477</latitud>
+                <altitud unidades="m">512</altitud>
+            </coordenadas>
+            <distancia unidades="km">36.9</distancia>
+        </punto>
+        <punto>
+            <coordenadas>
+                <longitudGeo unidades="grados">-5.08134</longitudGeo>
+                <latitud unidades="grados">37.97080</latitud>
+                <altitud unidades="m">501</altitud>
+            </coordenadas>
+            <distancia unidades="km">41.4</distancia>
+        </punto>
+        <punto>
+            <coordenadas>
+                <longitudGeo unidades="grados">-5.07955</longitudGeo>
+                <latitud unidades="grados">37.98988</latitud>
+                <altitud unidades="m">541</altitud>
+            </coordenadas>
+            <distancia unidades="km">45.9</distancia>
+        </punto>
+        <punto>
+            <coordenadas>
+                <longitudGeo unidades="grados">-5.06724</longitudGeo>
+                <latitud unidades="grados">38.00632</latitud>
+                <altitud unidades="m">424</altitud>
+            </coordenadas>
+            <distancia unidades="km">50.5</distancia>
+        </punto>
+        <punto>
+            <coordenadas>
+                <longitudGeo unidades="grados">-5.04552</longitudGeo>
+                <latitud unidades="grados">37.99452</latitud>
+                <altitud unidades="m">451</altitud>
+            </coordenadas>
+            <distancia unidades="km">54.6</distancia>
+        </punto>
+        <punto>
+            <coordenadas>
+                <longitudGeo unidades="grados">-5.01038</longitudGeo>
+                <latitud unidades="grados">37.97579</latitud>
+                <altitud unidades="m">427</altitud>
+            </coordenadas>
+            <distancia unidades="km">58.7</distancia>
+        </punto>
+        <punto>
+            <coordenadas>
+                <longitudGeo unidades="grados">-4.97656</longitudGeo>
+                <latitud unidades="grados">37.96642</latitud>
+                <altitud unidades="m">400</altitud>
+            </coordenadas>
+            <distancia unidades="km">62.7</distancia>
+        </punto>
+        <punto>
+            <coordenadas>
+                <longitudGeo unidades="grados">-4.97017</longitudGeo>
+                <latitud unidades="grados">37.95289</latitud>
+                <altitud unidades="m">253</altitud>
+            </coordenadas>
+            <distancia unidades="km">66.6</distancia>
+        </punto>
+        <punto>
+            <coordenadas>
+                <longitudGeo unidades="grados">-4.95621</longitudGeo>
+                <latitud unidades="grados">37.95114</latitud>
+                <altitud unidades="m">379</altitud>
+            </coordenadas>
+            <distancia unidades="km">70.6</distancia>
+        </punto>
+        <punto>
+            <nombre>El Puerto</nombre>
+            <coordenadas>
+                <longitudGeo unidades="grados">-4.92683</longitudGeo>
+                <latitud unidades="grados">37.94156</latitud>
+                <altitud unidades="m">461</altitud>
+            </coordenadas>
+            <distancia unidades="km">75.2</distancia>
+        </punto>
+        <punto>
+            <nombre>Campo Alegre</nombre>
+            <coordenadas>
+                <longitudGeo unidades="grados">-4.89202</longitudGeo>
+                <latitud unidades="grados">37.92202</latitud>
+                <altitud unidades="m">389</altitud>
+            </coordenadas>
+            <distancia unidades="km">81.7</distancia>
+        </punto>
+        <punto>
+            <nombre>Torrehoria</nombre>
+            <coordenadas>
+                <longitudGeo unidades="grados">-4.87294</longitudGeo>
+                <latitud unidades="grados">37.90223</latitud>
+                <altitud unidades="m">450</altitud>
+            </coordenadas>
+            <distancia unidades="km">88.2</distancia>
+        </punto>
+        <punto>
+            <nombre>Casilla del Aire</nombre>
+            <coordenadas>
+                <longitudGeo unidades="grados">-4.84283</longitudGeo>
+                <latitud unidades="grados">37.90566</latitud>
+                <altitud unidades="m">250</altitud>
+            </coordenadas>
+            <distancia unidades="km">94.7</distancia>
+        </punto>
+        <punto>
+            <coordenadas>
+                <longitudGeo unidades="grados">-4.80306</longitudGeo>
+                <latitud unidades="grados">37.89427</latitud>
+                <altitud unidades="m">130</altitud>
+            </coordenadas>
+            <distancia unidades="km">101.1</distancia>
+        </punto>
+        <punto>
+            <coordenadas>
+                <longitudGeo unidades="grados">-4.77920</longitudGeo>
+                <latitud unidades="grados">37.86987</latitud>
+                <altitud unidades="m">96</altitud>
+            </coordenadas>
+            <distancia unidades="km">107.7</distancia>
+        </punto>
+    </puntos>
+
+    <clasificacionEtapa>
+        <clasificado posicion="1">
+            <corredor>Wout van Aert</corredor>
+            <equipo>Visma-Lease a Bike</equipo>
+            <tiempo>2:35:00</tiempo>
+        </clasificado>
+        <clasificado posicion="2">
+            <corredor>Alessandro Romele</corredor>
+            <equipo>XDS-Astana</equipo>
+            <diferencia>0:00:00</diferencia>
+        </clasificado>
+        <clasificado posicion="3">
+            <corredor>Thibau Nys</corredor>
+            <equipo>Lidl-Trek</equipo>
+            <diferencia>0:00:00</diferencia>
+        </clasificado>
+    </clasificacionEtapa>
+
+    <clasificacionGeneral>
+        <clasificado posicion="1">
+            <corredor>Enric Mas</corredor>
+            <equipo>Movistar Team</equipo>
+            <tiempo>52:05:56</tiempo>
+        </clasificado>
+        <clasificado posicion="2">
+            <corredor>Felix Gall</corredor>
+            <equipo>Decathlon-CMA CGM</equipo>
+            <diferencia>0:02:06</diferencia>
+        </clasificado>
+        <clasificado posicion="3">
+            <corredor>Primoz Roglic</corredor>
+            <equipo>Red Bull-Bora-Hansgrohe</equipo>
+            <diferencia>0:02:10</diferencia>
+        </clasificado>
+    </clasificacionGeneral>
+
+    <clasificacionEquipos>
+        <equipoClasificado posicion="1">
+            <equipo>Decathlon-CMA CGM</equipo>
+            <tiempo>156:38:17</tiempo>
+        </equipoClasificado>
+        <equipoClasificado posicion="2">
+            <equipo>XDS-Astana</equipo>
+            <diferencia>0:57:32</diferencia>
+        </equipoClasificado>
+        <equipoClasificado posicion="3">
+            <equipo>Bahrain-Victorious</equipo>
+            <diferencia>1:11:15</diferencia>
+        </equipoClasificado>
+    </clasificacionEquipos>
+</etapa>

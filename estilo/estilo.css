@@ -1,0 +1,111 @@
+/* ***************************************/
+/*             LaVuelta2026              */
+/*          Estilos generales            */
+/* ***************************************/
+/*    DATOS ESTUDIANTE                   */
+/* --------------------------------------*/
+/*  Nombre y Apellidos: Samuel García García */
+/*  Correo electrónico (uniovi): UO307097@uniovi.es */
+/*  Grupo de laboratorio:                */
+/* ***************************************/
+
+/* ***************************************/
+/*  GAMA CROMÁTICA DEL PROYECTO          */
+/* --------------------------------------*/
+/*  Color principal:  #0C1F4D (azul marino)  */
+/*  Color secundario: #FFD23F (amarillo)     */
+/*  Color negro:      #000000                */
+/*  Color blanco:     #FFFFFF                */
+/* --------------------------------------*/
+/*  ESTUDIO DE CONTRASTE (WebAIM)        */
+/*  Nivel AAA: 7:1 texto normal          */
+/*             4.5:1 texto grande        */
+/* --------------------------------------*/
+/*  Principal  / blanco:     15.92:1  AAA */
+/*  Principal  / negro:       1.32:1  NO  */
+/*  Secundario / blanco:      1.44:1  NO  */
+/*  Secundario / negro:      14.54:1  AAA */
+/*  Principal  / secundario: 11.03:1  AAA */
+/* --------------------------------------*/
+/*  Las combinaciones que no cumplen     */
+/*  (principal-negro y secundario-blanco)*/
+/*  no se utilizan nunca juntas en el    */
+/*  proyecto: sobre el color principal   */
+/*  el texto es siempre blanco y sobre   */
+/*  el secundario siempre negro.         */
+/* ***************************************/
+
+/* Especificidad: 010 */
+:root {
+    --color-principal: #0C1F4D;
+    --color-secundario: #FFD23F;
+    --color-negro: #000000;
+    --color-blanco: #FFFFFF;
+}
+
+/* Especificidad: 001 */
+body {
+    font-family: Verdana, Geneva, sans-serif;
+    color: var(--color-negro);
+    background-color: var(--color-blanco);
+}
+
+/* Especificidad: 001, 001 */
+header, footer {
+    color: var(--color-blanco);
+    background-color: var(--color-principal);
+}
+
+/* Especificidad: 002, 002 */
+header a, footer a {
+    color: var(--color-blanco);
+    background-color: var(--color-principal);
+    text-decoration: none;
+}
+
+/* Especificidad: 013 */
+header nav a[aria-current="page"] {
+    color: var(--color-negro);
+    background-color: var(--color-secundario);
+    font-weight: bold;
+}
+
+/* Especificidad: 003 */
+header + nav > ol {
+    margin: 0;
+    padding: 0.5em 1em;
+    font-size: 0.8em;
+    list-style: none;
+}
+
+/* Especificidad: 004 */
+header + nav > ol > li {
+    display: inline;
+}
+
+/* Especificidad: 014 */
+header + nav > ol > li:last-child {
+    font-weight: bold;
+}
+
+/* Especificidad: 014 */
+section:has(picture) > ul > li:first-child {
+    font-size: 1.5em;
+    font-weight: bold;
+}
+
+/* Especificidad: 014 */
+section:has(picture) > ul > li:nth-child(3) {
+    font-size: 1.5em;
+}
+
+/* Especificidad: 014 */
+section:has(picture) > ul > li:nth-child(4) {
+    font-weight: bold;
+}
+
+/* Especificidad: 002, 002, 002 */
+main h2, main h3, main h4 {
+    color: var(--color-principal);
+    background-color: var(--color-blanco);
+}
