@@ -6,7 +6,7 @@
 /* --------------------------------------*/
 /*  Nombre y Apellidos: Samuel García García */
 /*  Correo electrónico (uniovi): UO307097@uniovi.es */
-/*  Grupo de laboratorio:                */
+/*  Grupo de laboratorio: L3             */
 /* ***************************************/
 
 /* ----------- Estructura global (Grid Areas) ----------- */
@@ -18,10 +18,11 @@ body {
     display: grid;
     grid-template-areas:
         "cabecera"
+        "herramientas"
         "migas"
         "contenido"
         "pie";
-    grid-template-rows: auto auto 1fr auto;
+    grid-template-rows: auto auto auto 1fr auto;
 }
 
 /* Especificidad: 001 */
@@ -33,8 +34,24 @@ header {
     padding: 0 1em;
 }
 
-/* Especificidad: 003 */
-body > header + nav {
+/* Herramientas (buscador y enlace Admin): fila con Flexbox en el mismo sitio que ocupaba el buscador */
+/* Especificidad: 002 */
+div:has(search) {
+    grid-area: herramientas;
+    display: flex;
+    justify-self: end;
+    align-items: center;
+    gap: 1em;
+    margin: 0.5em 1em;
+}
+
+/* Especificidad: 001 */
+search {
+    border: 0.1em solid var(--color-principal); /*ADVERTENCIA: --color-principal se define en :root de estilo.css; el validador no comprueba las variables */
+}
+
+/* Especificidad: 004 */
+body > div:has(search) + nav {
     grid-area: migas;
 }
 
@@ -60,6 +77,11 @@ header nav {
     display: flex;
     justify-content: space-around;
     gap: 1em;
+}
+
+/* Especificidad: 002 */
+header > button {
+    display: none;
 }
 
 /* ----------- ciclista.html: datos personales (Flexbox) ----------- */
@@ -103,6 +125,13 @@ video {
     max-width: 100%;
 }
 
+/* etapa.html: las imágenes de las secciones generadas (multimedia y altimetría) no superan el ancho disponible */
+/* Especificidad: 003 */
+main section > img {
+    max-width: 100%;
+    height: auto;
+}
+
 /* ----------- equipo.html: alineación de corredores (Grid) ----------- */
 
 /* Especificidad: 002 */
@@ -119,11 +148,30 @@ section:has(> article) > h3 {
     grid-column: 1 / -1;
 }
 
+/* ----------- index.html: noticias (una debajo de otra) ----------- */
+
+/* Las noticias también son article dentro de section: se anula el grid de la alineación */
+/* Especificidad: 004 */
+section:has(> article > p > a) {
+    display: block;
+    justify-items: normal;
+}
+
+/* ----------- etapa.html: mapa dinámico (Leaflet) ----------- */
+
+/* El mapa necesita una altura fija para mostrarse. Se usa rem porque Leaflet cambia el tamaño de letra de su contenedor y em no daría el tamaño esperado */
+/* Especificidad: 002 */
+main > div {
+    width: 40rem;
+    max-width: 100%;
+    height: 25rem;
+}
+
 /* ----------- juegos.html: formulario (Flexbox) ----------- */
 
 /* Especificidad: 002 */
 main form {
-    width: 40em;
+    width: 40rem;
     max-width: 100%;
 }
 
@@ -152,14 +200,33 @@ form > fieldset > button {
 /* ----------- Adaptabilidad: tabletas ----------- */
 
 @media (max-width: 1024px) {
-    /* Especificidad: 001 */
-    header {
+    /* Especificidad: 001, 002 */
+    header, div:has(search) {
         flex-direction: column;
-        align-items: stretch; /*ADVERTENCIA: redefinición de la propiedad con valor original center */
+        align-items: stretch; /*ADVERTENCIA: redefinición de la propiedad con valor original center (en header y en las herramientas) */
     }
 
-    /* Especificidad: 003 */
-    body > header + nav {
+    /* Especificidad: 002 */
+    header > button {
+        display: block; /*ADVERTENCIA: redefinición de la propiedad con valor original none */
+        align-self: flex-start;
+        margin-bottom: 0.5em;
+    }
+
+    /* Especificidad: 002 */
+    header nav {
+        display: none; /*ADVERTENCIA: redefinición de la propiedad con valor original flex */
+    }
+
+    /* Especificidad: 011 */
+    nav.abierto {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5em;
+    }
+
+    /* Especificidad: 004 */
+    body > div:has(search) + nav {
         display: none;
     }
 
@@ -177,13 +244,24 @@ form > fieldset > button {
 /* ----------- Adaptabilidad: móviles ----------- */
 
 @media (max-width: 768px) {
-    /* Especificidad: 002 */
-    header nav {
-        flex-direction: column;
-    }
+    /* header > button, header nav y nav.abierto no se repiten: la regla de tabletas (max-width: 1024px) también se aplica a los móviles con los mismos valores */
 
     /* Especificidad: 002 */
     section:has(> article) {
-        grid-template-columns: 1fr; /*ADVERTENCIA: redefinición de la propiedad con valor repeat(2, 1fr) */
+        grid-template-columns: 1fr; /*ADVERTENCIA: redefinición de la propiedad con valor original repeat(2, 1fr) */
+    }
+
+    /* etapa.html: en los móviles el mapa dinámico ocupa todo el ancho de la pantalla */
+    /* Especificidad: 002 */
+    main > div {
+        width: 100%; /*ADVERTENCIA: redefinición de la propiedad con valor original 40rem */
+        height: 20rem; /*ADVERTENCIA: redefinición de la propiedad con valor original 25rem */
+    }
+
+    /* index.html: la imagen del carrusel ocupa todo el ancho disponible y conserva sus proporciones */
+    /* Especificidad: 003 */
+    article h2 + img {
+        width: 100%;
+        height: auto;
     }
 }

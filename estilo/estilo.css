@@ -6,7 +6,7 @@
 /* --------------------------------------*/
 /*  Nombre y Apellidos: Samuel García García */
 /*  Correo electrónico (uniovi): UO307097@uniovi.es */
-/*  Grupo de laboratorio:                */
+/*  Grupo de laboratorio: L3             */
 /* ***************************************/
 
 /* ***************************************/
@@ -70,21 +70,21 @@ header nav a[aria-current="page"] {
     font-weight: bold;
 }
 
-/* Especificidad: 003 */
-header + nav > ol {
+/* Especificidad: 004 */
+div:has(search) + nav > ol {
     margin: 0;
     padding: 0.5em 1em;
     font-size: 0.8em;
     list-style: none;
 }
 
-/* Especificidad: 004 */
-header + nav > ol > li {
+/* Especificidad: 005 */
+div:has(search) + nav > ol > li {
     display: inline;
 }
 
-/* Especificidad: 014 */
-header + nav > ol > li:last-child {
+/* Especificidad: 015 */
+div:has(search) + nav > ol > li:last-child {
     font-weight: bold;
 }
 
@@ -108,4 +108,16 @@ section:has(picture) > ul > li:nth-child(4) {
 main h2, main h3, main h4 {
     color: var(--color-principal);
     background-color: var(--color-blanco);
+}
+
+/* Especificidad: 011 */
+input[type="search"] {
+    border: none;
+}
+
+/* Resaltado del buscador: secundario / negro 14.54:1 AAA, también dentro de header y footer */
+/* Especificidad: 001 */
+mark {
+    color: var(--color-negro);
+    background-color: var(--color-secundario);
 }

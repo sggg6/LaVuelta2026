@@ -39,17 +39,17 @@
     </referencias>
 
     <fotografias>
-        <fotografia>../multimedia/salida.jpg</fotografia>
-        <fotografia>../multimedia/meta.jpg</fotografia>
-        <fotografia>../multimedia/puerto.jpg</fotografia>
+        <fotografia>multimedia/salida.jpg</fotografia>
+        <fotografia>multimedia/meta.jpg</fotografia>
+        <fotografia>multimedia/puerto.jpg</fotografia>
     </fotografias>
 
     <videos>
-        <video>../multimedia/video1.webm</video>
+        <video>multimedia/video1.webm</video>
     </videos>
 
     <podcasts>
-        <podcast>../multimedia/podcast1.ogg</podcast>
+        <podcast>multimedia/podcast1.ogg</podcast>
     </podcasts>
 
     <!-- Coordenadas y altitudes: trazado GPS publicado por cyclingstage.com (stage-15-route.kml), recortado en el desvío del km 52 de la etapa acortada.
