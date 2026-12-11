@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<svg xmlns="http://www.w3.org/2000/svg" version="2.0" width="1000" height="600">
+<svg xmlns="http://www.w3.org/2000/svg" version="2.0" viewBox="0 0 1000 600" width="640" height="384">
   <rect x="0" y="0" width="1000" height="600" fill="white" stroke-width="0" stroke="white" />
   <text x="80" y="30" font-family="Verdana" font-size="20" style="font-weight: bold">Etapa 15: Palma del Río a Córdoba (110.2 km)</text>
   <polyline points="80.0,540.0 80.0,517.3 106.4,517.3 130.3,517.3 158.3,514.8 185.4,509.4 211.8,514.4 238.1,506.9 263.7,477.0 290.0,474.1 316.4,406.4 342.7,368.6 355.5,354.6 374.7,355.7 410.6,359.6 446.5,345.2 483.3,387.4 516.0,377.6 548.7,386.3 580.7,396.0 611.8,448.9 643.8,403.6 666.9,351.0 680.5,374.0 706.9,400.7 732.4,400.0 784.3,378.0 836.2,450.0 887.3,493.2 940.0,505.4 960.0,504.7 960.0,540.0 80.0,540.0" stroke="saddlebrown" stroke-width="2" fill="burlywood" />
