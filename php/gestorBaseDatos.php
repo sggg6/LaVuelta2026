@@ -20,7 +20,6 @@ class GestorBaseDatos
     /* URL base que contiene las clasificaciones para usar en el scraper */
     private string $urlBaseEtapa = "https://www.lavuelta.es/es/clasificaciones/etapa-";
 
-    /* Datos de conexión: servidor, usuario, contraseña y nombre de la base de datos */
     private string $server;
     private string $username;
     private string $password;
@@ -28,13 +27,11 @@ class GestorBaseDatos
 
     public function __construct()
     {
-        /* Base de datos lavuelta2026 en el servidor local con el usuario creado en phpMyAdmin */
         $this->server = "localhost";
         $this->username = "DBUSERSEW";
         $this->password = "DBPSWDSEW";
         $this->database = "lavuelta2026";
 
-        /* MySQLi informa de los errores lanzando excepciones mysqli_sql_exception */
         mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
     }
 
@@ -63,7 +60,6 @@ class GestorBaseDatos
     /* Lee y valida el contenido de un archivo .sql ubicado en la carpeta scripts-SQL */
     private function leerScriptSQL(string $nombreScript): string
     {
-        /* Corregido: faltaba la barra entre __DIR__ y el nombre de la carpeta */
         $ruta = __DIR__ . "/scripts-SQL/" . $nombreScript;
 
         if (!file_exists($ruta)) {
@@ -78,10 +74,8 @@ class GestorBaseDatos
         return $contenido;
     }
 
-    /* Ejecuta en el servidor todas las sentencias SQL de un script (separadas por ;) */
     private function ejecutarScriptSQL(mysqli $conexion, string $script): void
     {
-        /* multi_query envía el script completo y next_result avanza a la sentencia siguiente */
         $conexion->multi_query($script);
         while ($conexion->more_results()) {
             $conexion->next_result();
@@ -127,7 +121,7 @@ class GestorBaseDatos
             }
         }
     }
-
+    
     /* Vacía el contenido de todas las tablas ejecutando el script SQL de reinicialización */
     public function inicializarBaseDatos(): string
     {
@@ -143,7 +137,6 @@ class GestorBaseDatos
             return "Error al reinicializar la base de datos: " . $e->getMessage();
         } finally {
             if ($conexion instanceof mysqli) {
-                /* Se reactivan las claves foráneas aunque el script se haya interrumpido por un error */
                 $conexion->query("SET FOREIGN_KEY_CHECKS = 1");
                 $conexion->close();
             }
@@ -170,19 +163,18 @@ class GestorBaseDatos
                 throw new Exception("No se pudo abrir el archivo etapas.csv.");
             }
 
-            /* La primera línea contiene los nombres de las columnas: num;fecha;salida;llegada;distancia;tipo */
             fgetcsv($archivo, 0, ";");
 
             $insertadas = 0;
             while (($fila = fgetcsv($archivo, 0, ";")) !== false) {
                 if (count($fila) < 5) {
-                    continue; /* Línea vacía o incompleta */
+                    continue;
                 }
                 $etapa = (int) $fila[0];
                 $fecha = $fila[1];
                 $salida = $fila[2];
                 $llegada = $fila[3];
-                $kilometros = (float) $fila[4]; /* "110.2 km" se convierte en 110.2 */
+                $kilometros = (float) $fila[4];
 
                 $consultaPre->bind_param("isssd", $etapa, $fecha, $salida, $llegada, $kilometros);
                 $consultaPre->execute();
@@ -214,13 +206,11 @@ class GestorBaseDatos
         $insertarEquipo = null;
         $insertarCorredor = null;
         try {
-            /* lavuelta.json es el archivo de las prácticas de ECMAScript (carpeta js/recursos) */
             $datos = file_get_contents(__DIR__ . "/../js/recursos/lavuelta.json");
             if ($datos === false) {
                 throw new Exception("No se pudo leer el archivo lavuelta.json.");
             }
 
-            /* Se convierte el JSON en un objeto PHP */
             $json = json_decode($datos);
             if ($json === null) {
                 throw new Exception("El archivo lavuelta.json no contiene un JSON válido.");
@@ -233,7 +223,6 @@ class GestorBaseDatos
             $numEquipos = 0;
             $numCorredores = 0;
             foreach ($json->equipos as $indice => $equipo) {
-                /* El JSON no tiene identificador de equipo: se numeran en orden de aparición */
                 $idEquipo = $indice + 1;
                 $codigoUci = $equipo->codigo_uci;
                 $nombreEquipo = $equipo->nombre;
@@ -280,7 +269,6 @@ class GestorBaseDatos
                 throw new Exception("No se pudo leer el archivo abandonos.xml.");
             }
 
-            /* Se convierte el string en un objeto XML */
             $xml = new SimpleXMLElement($datos);
 
             $conexion = $this->conectarBaseDatos();
@@ -327,7 +315,6 @@ class GestorBaseDatos
                     throw new Exception("No se pudo abrir el archivo etapa21.csv.");
                 }
 
-                /* Cabecera: Puesto;Corredor;Dorsal;Equipo;Tiempo;Diferencia;Bonificacion;Penalizacion */
                 fgetcsv($archivo, 0, ";");
 
                 while (($fila = fgetcsv($archivo, 0, ";")) !== false) {
@@ -355,7 +342,6 @@ class GestorBaseDatos
     /* Vacía las clasificaciones previas y carga desde la etapa 1 hasta la etapa indicada utilizando el método descargarDatosEtapa */
     public function obtenerClasificacionEtapas(int $etapa): string
     {
-        /* Descargar varias etapas puede superar los 30 segundos que PHP permite por defecto */
         set_time_limit(600);
 
         $conexion = null;
@@ -372,7 +358,6 @@ class GestorBaseDatos
 
                 foreach ($corredores as $corredor) {
                     $dorsal = (int) $corredor->dorsal;
-                    /* El scraper devuelve un registro con dorsal 0 si la etapa no tiene clasificación publicada */
                     if ($dorsal === 0) {
                         $sinDatos[] = $numEtapa;
                         continue;
@@ -415,7 +400,6 @@ class GestorBaseDatos
         try {
             $conexion = $this->conectarBaseDatos();
 
-            /* Última etapa con clasificaciones cargadas (NULL si la tabla está vacía) */
             $resultado = $conexion->query($this->leerScriptSQL("consultarUltimaEtapa.sql"));
             $fila = $resultado->fetch_assoc();
             $resultado->free();
@@ -462,7 +446,6 @@ class GestorBaseDatos
             return "";
         }
 
-        /* La fecha se guarda como DATE (aaaa-mm-dd) */
         $fecha = new DateTime($fila['fecha']);
         return $fila['salida'] . " > " . $fila['llegada'] . " - " . $fecha->format("d/m/Y");
     }
@@ -495,7 +478,6 @@ class GestorBaseDatos
     /* Clasificación general individual acumulada hasta $hastaEtapa */
     private function obtenerClasificacionGeneral(mysqli $conexion, int $hastaEtapa): array
     {
-        /* La consulta suma tiempo - bonificaciones + penalizaciones y excluye a los que han abandonado */
         $consultaPre = $conexion->prepare($this->leerScriptSQL("consultarClasificacionGeneral.sql"));
         $consultaPre->bind_param("ii", $hastaEtapa, $hastaEtapa);
         $consultaPre->execute();
@@ -523,15 +505,14 @@ class GestorBaseDatos
     /* Clasificación general por equipos hasta $hastaEtapa (suma de los 3 mejores tiempos por etapa) */
     private function obtenerClasificacionEquipos(mysqli $conexion, int $hastaEtapa): array
     {
-        /* Filas ordenadas por etapa, equipo y tiempo: las 3 primeras de cada etapa y equipo son los 3 mejores tiempos */
         $consultaPre = $conexion->prepare($this->leerScriptSQL("consultarClasificacionEquipos.sql"));
         $consultaPre->bind_param("i", $hastaEtapa);
         $consultaPre->execute();
         $resultado = $consultaPre->get_result();
 
-        $equipos = [];          /* Código UCI y nombre de cada equipo */
-        $totales = [];          /* Tiempo total de cada equipo en segundos */
-        $corredoresSumados = []; /* Tiempos ya sumados de cada equipo en cada etapa */
+        $equipos = [];
+        $totales = [];
+        $corredoresSumados = [];
         while ($fila = $resultado->fetch_assoc()) {
             $idEquipo = $fila['id_equipo'];
             $clave = $fila['etapa'] . "-" . $idEquipo;
@@ -552,7 +533,6 @@ class GestorBaseDatos
         $resultado->free();
         $consultaPre->close();
 
-        /* De menor a mayor tiempo total, manteniendo el identificador del equipo */
         asort($totales);
 
         $clasificacion = [];

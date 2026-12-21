@@ -21,14 +21,9 @@ class Ciclista {
     getDorsal() {
         return this.dorsal;
     }
-
+        
     getInformacionAdicional() {
         return this.fechaNacimiento + ", " + this.nacionalidad;
-    }
-
-    getFotografia() {
-        // Las fotografías se llaman corredor-apellidos.png (en minúsculas y sin espacios)
-        return "multimedia/corredor-" + this.apellidos.toLowerCase().replaceAll(" ", "") + ".png";
     }
 }
 
@@ -41,12 +36,10 @@ class Equipo {
     }
 
     rellenarAtributos() {
-        // Directores deportivos según la ficha del equipo en lavuelta.es
         this.director = "Enrico Poitschke / Sven Vanthourenhout";
-        // Categoría según el Anexo I de la P8
         this.categoria = "UCI WorldTeam";
-        // Ficha del equipo en la página web oficial de La Vuelta
-        this.paginaWeb = "https://www.lavuelta.es/es/equipo/RBH/red-bull-bora-hansgrohe";
+        this.direccionWeb = "www.lavuelta.es/es/equipo/RBH/red-bull-bora-hansgrohe";
+        this.paginaWeb = "https://" + this.direccionWeb;
     }
 
     datosBasicos() {
@@ -68,7 +61,7 @@ class Equipo {
         const enlace = document.createElement("a");
         enlace.href = this.paginaWeb;
         enlace.title = "Ficha del equipo en la página web oficial de La Vuelta";
-        enlace.textContent = this.paginaWeb;
+        enlace.textContent = this.direccionWeb;
 
         const parrafo = document.createElement("p");
         parrafo.textContent = "Ficha del equipo en La Vuelta: ";
@@ -82,7 +75,6 @@ class Equipo {
             const respuesta = await fetch("js/recursos/lavuelta.json");
             if (!respuesta.ok) throw new Error("No se ha podido leer el fichero lavuelta.json");
             const datos = await respuesta.json();
-            // Se filtra la información para quedarse solo con el equipo por su código UCI
             const datosEquipo = datos.equipos.find(equipo => equipo.codigo_uci == this.codigoUCI);
             this.alinearCiclistas(datosEquipo);
             this.mostrarAlineacion();
@@ -103,10 +95,8 @@ class Equipo {
     }
 
     mostrarAlineacion() {
-        // Ciclistas ordenados ascendentemente según su dorsal
         this.alineacion.sort((a, b) => a.getDorsal() - b.getDorsal());
 
-        // Sección "Alineación de corredores" del documento
         const seccion = document.querySelector("main > section:last-child");
 
         this.alineacion.forEach(ciclista => {
@@ -116,12 +106,12 @@ class Equipo {
             nombre.textContent = ciclista.getNombreCompleto();
             articulo.appendChild(nombre);
 
-            const foto = document.createElement("img");
-            foto.src = ciclista.getFotografia();
-            foto.alt = "Fotografía de " + ciclista.getNombreCompleto();
-            foto.width = 150;
-            foto.height = 150;
-            articulo.appendChild(foto);
+            const icono = document.createElement("img");
+            icono.src = "multimedia/ciclista-icono.png";
+            icono.alt = "Icono de ciclista";
+            icono.width = 128;
+            icono.height = 128;
+            articulo.appendChild(icono);
 
             const dorsal = document.createElement("p");
             dorsal.textContent = "Dorsal " + ciclista.getDorsal();
@@ -139,22 +129,16 @@ class Equipo {
 let equipo = new Equipo("Red Bull - BORA - Hansgrohe", "RBH", "Alemania");
 equipo.rellenarAtributos();
 
-// Crear sección
 const seccion = document.createElement("section");
 
-// Título con el nombre, el código UCI y el país
 const titulo = document.createElement("h3");
 titulo.textContent = equipo.datosBasicos() + " – " + equipo.getPais();
 seccion.appendChild(titulo);
 
-// Información secundaria (lista no ordenada)
 seccion.insertAdjacentHTML("beforeend", equipo.getInformacionSecundaria());
 
-// Insertar la sección a continuación del encabezado h2
 document.querySelector("main h2").insertAdjacentElement("afterend", seccion);
 
-// Enlace a la ficha del equipo en la sección añadida
 equipo.getPaginaWeb();
 
-// Alineación de ciclistas leída de lavuelta.json, después del enlace
 equipo.leerEquipo();

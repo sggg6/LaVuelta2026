@@ -2,9 +2,11 @@
 # -*- coding: utf-8 -*-
 """
 Genera el archivo altimetria.svg (perfil altimétrico de la etapa) a partir de etapaEsquema.xml
-- Polilínea cerrada y rellena con los puntos (distancia, altitud) de la etapa
+- Polilínea cerrada y rellena de rojo con los puntos (distancia, altitud) de la etapa
 - Ejes con escala horizontal (km) y vertical (m)
-- Nombres de los lugares en texto vertical
+- Nombres de la salida, la meta, los hitos y los puntos con nombre en texto vertical
+- Iconos de los hitos (puerto con su categoría, sprint y bonificación)
+- Desnivel positivo en horizontal debajo del perfil
 Se usan obligatoriamente expresiones XPath para obtener los datos del XML.
 Programa totalmente orientado a objetos.
 @version 1.0 Octubre/2026
@@ -109,6 +111,21 @@ class Etapa(object):
         datos.sort(key=lambda d: d[0])
         return datos
 
+    def hitos(self):
+        """
+        Devuelve una lista de (distancia km, altitud m, tipo, categoria) de los hitos de la etapa
+        """
+        datos = []
+        for hito in self.xpath('./u:hitos/u:hito'):
+            datos.append((float(self.texto(hito, './u:distancia')),
+                          float(self.texto(hito, './u:coordenadas/u:altitud')),
+                          hito.get('tipo'), hito.get('categoria', '')))
+        return datos
+
+    def desnivel(self):
+        nodo = self.xpath('./u:desnivel')[0]
+        return nodo.text.strip() + ' ' + nodo.get('unidades')
+
     def titulo(self):
         return ('Etapa ' + self.xpath('./u:numero')[0].text + ': ' +
                 self.xpath('./u:nombre')[0].text + ' (' +
@@ -122,7 +139,6 @@ class Xml2Altimetria(object):
     def __init__(self, archivoXML, archivoSVG):
         self.archivoXML = archivoXML
         self.archivoSVG = archivoSVG
-        # Dimensiones del dibujo
         self.ancho = 1000
         self.alto = 600
         self.margenIzq = 80
@@ -149,41 +165,69 @@ class Xml2Altimetria(object):
         svg.addRect('0', '0', str(self.ancho), str(self.alto), 'white', '0', 'white')
         svg.addText(etapa.titulo(), str(self.margenIzq), '30', 'Verdana', '20', 'font-weight: bold')
 
-        # Perfil: polilínea cerrada (efecto suelo) y rellena
         puntos = '{},{} '.format(self.x(0, kmTotal), suelo)
         for km, alt, nombre in perfil:
             puntos += '{:.1f},{:.1f} '.format(self.x(km, kmTotal), self.y(alt))
         puntos += '{},{} {},{}'.format(self.x(kmTotal, kmTotal), suelo, self.x(0, kmTotal), suelo)
-        svg.addPolyline(puntos, 'saddlebrown', '2', 'burlywood')
+        svg.addPolyline(puntos, 'darkred', '2', 'red')
 
-        # Escala vertical: líneas horizontales cada 200 m
         for metros in range(0, self.altMax + 1, 200):
             yy = '{:.1f}'.format(self.y(metros))
             svg.addLine(str(self.margenIzq), yy, str(self.ancho - self.margenDer), yy, 'lightgray', '1')
             svg.addText(str(metros) + ' m', '20', yy, 'Verdana', '12', 'none')
 
-        # Escala horizontal: marcas cada 10 km
         for km in range(0, int(kmTotal) + 1, 10):
             xx = '{:.1f}'.format(self.x(km, kmTotal))
             svg.addLine(xx, str(suelo), xx, str(suelo + 6), 'black', '1')
             svg.addText(str(km), xx, str(suelo + 22), 'Verdana', '12', 'text-anchor: middle')
         svg.addText('km', str(self.ancho - self.margenDer), str(suelo + 45), 'Verdana', '12', 'none')
 
-        # Ejes
         svg.addLine(str(self.margenIzq), str(suelo), str(self.ancho - self.margenDer), str(suelo), 'black', '2')
         svg.addLine(str(self.margenIzq), str(suelo), str(self.margenIzq), str(self.margenSup - 10), 'black', '2')
 
-        # Puntos con nombre: marca, altitud y nombre en texto vertical
         for km, alt, nombre in perfil:
             if nombre != '':
                 xx = '{:.1f}'.format(self.x(km, kmTotal))
                 yy = '{:.1f}'.format(self.y(alt))
-                svg.addCircle(xx, yy, '4', 'red')
-                svg.addText(nombre + ' (' + str(int(alt)) + ' m)', xx, '{:.1f}'.format(self.y(alt) - 10),
+                svg.addCircle(xx, yy, '4', 'black')
+                xTexto = max(self.x(km, kmTotal), self.margenIzq + 10)
+                svg.addText(nombre + ' (' + str(int(alt)) + ' m)', '{:.1f}'.format(xTexto), '{:.1f}'.format(self.y(alt) - 10),
                             'Verdana', '12',
                             'writing-mode: tb; glyph-orientation-vertical: 0; text-anchor: end')
 
+        for km, alt, tipo, categoria in etapa.hitos():
+            self.iconosHito(svg, self.x(km, kmTotal), tipo, categoria)
+
+        svg.addText('Desnivel positivo: ' + etapa.desnivel(), str(self.ancho / 2), str(self.alto - 10),
+                    'Verdana', '14', 'font-weight: bold; text-anchor: middle')
+
         svg.escribir(self.archivoSVG)
+
+    def iconosHito(self, svg, x, tipo, categoria):
+        """
+        Dibuja los iconos de un hito, uno debajo de otro:
+        - Puerto: triángulo verde con la categoría (1, 2, 3 o E de especial)
+        - Sprint intermedio: rectángulo azul con el texto SP
+        - Bonificado (puerto o sprint): rectángulo amarillo con el texto B
+        """
+        y = 45
+        if tipo == 'puerto':
+            numeros = {'primera': '1', 'segunda': '2', 'tercera': '3', 'especial': 'E'}
+            svg.addPolyline('{:.1f},{} {:.1f},{} {:.1f},{} {:.1f},{}'.format(
+                                x - 11, y + 20, x, y, x + 11, y + 20, x - 11, y + 20),
+                            'darkgreen', '1', 'green')
+            svg.addText(numeros.get(categoria, ''), '{:.1f}'.format(x), str(y + 18),
+                        'Verdana', '11', 'fill: white; font-weight: bold; text-anchor: middle')
+            y += 25
+        if tipo == 'sprint-intermedio' or tipo == 'sprint-bonificado':
+            svg.addRect('{:.1f}'.format(x - 12), str(y), '24', '20', 'blue', '1', 'navy')
+            svg.addText('SP', '{:.1f}'.format(x), str(y + 15),
+                        'Verdana', '11', 'fill: white; font-weight: bold; text-anchor: middle')
+            y += 25
+        if categoria == 'bonificado' or tipo == 'sprint-bonificado':
+            svg.addRect('{:.1f}'.format(x - 12), str(y), '24', '20', 'gold', '1', 'black')
+            svg.addText('B', '{:.1f}'.format(x), str(y + 15),
+                        'Verdana', '11', 'font-weight: bold; text-anchor: middle')
         print('Creado el archivo: ', self.archivoSVG)
 
 
