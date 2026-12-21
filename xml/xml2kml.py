@@ -38,6 +38,8 @@ class Kml(object):
         estilo = ET.SubElement(self.doc, 'Style', id=id)
         icono = ET.SubElement(estilo, 'IconStyle')
         ET.SubElement(icono, 'color').text = color
+        imagen = ET.SubElement(icono, 'Icon')
+        ET.SubElement(imagen, 'href').text = 'https://maps.google.com/mapfiles/kml/pushpin/wht-pushpin.png'
         linea = ET.SubElement(estilo, 'LineStyle')
         ET.SubElement(linea, 'color').text = color
         ET.SubElement(linea, 'width').text = '5'
@@ -170,29 +172,27 @@ class Xml2Kml(object):
         etapa = Etapa(self.archivoXML)
         kml = Kml('Etapa ' + etapa.numero() + ': ' + etapa.nombre())
 
-        # Salida y meta en rojo
         salida = etapa.salida()
         meta = etapa.meta()
         self.puntoMapa(kml, etapa, salida, 'Salida: ' + etapa.texto(salida, './u:lugar'), 'Salida de la etapa', 'rojo')
         self.puntoMapa(kml, etapa, meta, 'Meta: ' + etapa.texto(meta, './u:lugar'), 'Meta de la etapa', 'rojo')
 
-        # Puertos de montaña en verde
         for hito in etapa.puertos():
             self.puntoMapa(kml, etapa, hito, etapa.texto(hito, './u:nombre'),
                            'Puerto de ' + hito.get('categoria', '') + ' categoría. Km ' + str(etapa.distancia(hito)),
                            'verde')
 
-        # Sprints intermedios en azul
         for hito in etapa.sprints():
+            descripcion = 'Sprint'
+            if hito.get('categoria') == 'bonificado':
+                descripcion = 'Sprint bonificado'
             self.puntoMapa(kml, etapa, hito, etapa.texto(hito, './u:nombre'),
-                           'Sprint. Km ' + str(etapa.distancia(hito)), 'azul')
+                           descripcion + '. Km ' + str(etapa.distancia(hito)), 'azul')
 
-        # Puntos anónimos en amarillo (como máximo 30)
         for punto in etapa.puntos()[:30]:
             nombre = etapa.nombreOpcional(punto, 'Punto')
             self.puntoMapa(kml, etapa, punto, nombre, 'Km ' + str(etapa.distancia(punto)), 'amarillo')
 
-        # Recorrido: salida, hitos y puntos ordenados por distancia, y meta
         intermedios = etapa.xpath('./u:hitos/u:hito') + etapa.xpath('./u:puntos/u:punto')
         intermedios.sort(key=etapa.distancia)
         recorrido = [salida] + intermedios + [meta]

@@ -5,6 +5,9 @@
     <Style id="rojo">
       <IconStyle>
         <color>ff0000ff</color>
+        <Icon>
+          <href>https://maps.google.com/mapfiles/kml/pushpin/wht-pushpin.png</href>
+        </Icon>
       </IconStyle>
       <LineStyle>
         <color>ff0000ff</color>
@@ -14,6 +17,9 @@
     <Style id="verde">
       <IconStyle>
         <color>ff00ff00</color>
+        <Icon>
+          <href>https://maps.google.com/mapfiles/kml/pushpin/wht-pushpin.png</href>
+        </Icon>
       </IconStyle>
       <LineStyle>
         <color>ff00ff00</color>
@@ -23,6 +29,9 @@
     <Style id="azul">
       <IconStyle>
         <color>ffff0000</color>
+        <Icon>
+          <href>https://maps.google.com/mapfiles/kml/pushpin/wht-pushpin.png</href>
+        </Icon>
       </IconStyle>
       <LineStyle>
         <color>ffff0000</color>
@@ -32,6 +41,9 @@
     <Style id="amarillo">
       <IconStyle>
         <color>ff00ffff</color>
+        <Icon>
+          <href>https://maps.google.com/mapfiles/kml/pushpin/wht-pushpin.png</href>
+        </Icon>
       </IconStyle>
       <LineStyle>
         <color>ff00ffff</color>
@@ -67,7 +79,7 @@
     </Placemark>
     <Placemark>
       <name>Puerto Artafi</name>
-      <description>Puerto de tercera categoría. Km 73.5</description>
+      <description>Puerto de tercera categoría. Km 73.6</description>
       <styleUrl>#verde</styleUrl>
       <Point>
         <altitudeMode>clampToGround</altitudeMode>
@@ -76,7 +88,7 @@
     </Placemark>
     <Placemark>
       <name>Sprint intermedio</name>
-      <description>Sprint. Km 78.5</description>
+      <description>Sprint bonificado. Km 78.9</description>
       <styleUrl>#azul</styleUrl>
       <Point>
         <altitudeMode>clampToGround</altitudeMode>
@@ -129,8 +141,8 @@
       </Point>
     </Placemark>
     <Placemark>
-      <name>Punto</name>
-      <description>Km 19.8</description>
+      <name>Posadas</name>
+      <description>Km 18.4</description>
       <styleUrl>#amarillo</styleUrl>
       <Point>
         <altitudeMode>clampToGround</altitudeMode>

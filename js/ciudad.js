@@ -8,7 +8,6 @@ class Ciudad {
         this.nombre = nombre;
         this.pais = pais;
         this.gentilicio = gentilicio;
-        // Servicio web de meteorología OpenWeatherMap (respuesta en XML)
         this.apikey = "12df59d3b06992c7c046918cdc0a328d";
         this.tipo = "&mode=xml";
         this.unidades = "&units=metric";
@@ -44,7 +43,6 @@ class Ciudad {
     }
 
     getMeteorologia() {
-        // Tiempo actual en la salida de la etapa (Palma del Río) a partir de sus coordenadas
         const url = "https://api.openweathermap.org/data/2.5/weather?lat=" + this.latitud
             + "&lon=" + this.longitud + this.tipo + this.unidades + this.idioma + "&APPID=" + this.apikey;
         $.ajax({
@@ -52,7 +50,6 @@ class Ciudad {
             url: url,
             method: "GET",
             success: function (datos) {
-                // Objeto XML devuelto por el servicio web
                 this.datos = datos;
                 this.procesarXML();
                 this.mostrarMeteorologia();
@@ -67,7 +64,6 @@ class Ciudad {
     }
 
     procesarXML() {
-        // Las horas del XML están en UTC: se pasan a la hora local como en el ejemplo 87
         const minutosZonaHoraria = new Date().getTimezoneOffset();
         const amanecer = $("sun", this.datos).attr("rise");
         const amanecerMiliSeg1970 = Date.parse(amanecer) - minutosZonaHoraria * 60 * 1000;
@@ -87,7 +83,6 @@ class Ciudad {
             amanecer: (new Date(amanecerMiliSeg1970)).toLocaleTimeString("es-ES"),
             oscurecer: (new Date(oscurecerMiliSeg1970)).toLocaleTimeString("es-ES"),
             descripcion: $("weather", this.datos).attr("value"),
-            // Nombre del icono de las condiciones actuales (por ejemplo, 01d)
             icono: $("weather", this.datos).attr("icon")
         };
     }
@@ -97,7 +92,6 @@ class Ciudad {
         const seccion = $("<section></section>");
         seccion.append($("<h3></h3>").text("El tiempo meteorológico hoy (" + this.getFechaHoy() + ")"));
 
-        // Icono del tiempo: URL de los iconos según la documentación de OpenWeatherMap
         seccion.append($("<img />")
             .attr("src", "https://openweathermap.org/img/wn/" + m.icono + "@2x.png")
             .attr("alt", "Icono del tiempo en " + this.nombre + ": " + m.descripcion)
@@ -119,7 +113,6 @@ class Ciudad {
     }
 
     getFechaHoy() {
-        // Fecha actual en formato dd/MM/YYYY (como en el ejemplo del reloj de los apuntes)
         const hoy = new Date();
         return this.ajustaCero(hoy.getDate()) + "/" + this.ajustaCero(hoy.getMonth() + 1) + "/" + hoy.getFullYear();
     }
@@ -143,5 +136,4 @@ document.querySelector("main h2").insertAdjacentElement("afterend", seccion);
 
 ciudad.escribeCoordenadas();
 
-// Tiempo meteorológico actual en la salida de la etapa
 ciudad.getMeteorologia();

@@ -6,9 +6,7 @@
 
 class Noticias {
     constructor(busqueda) {
-        // Término de búsqueda de la llamada a TheNewsApi
         this.busqueda = busqueda;
-        // Parte fija de la URL del método "All News" de TheNewsApi
         this.url = "https://api.thenewsapi.com/v1/news/all";
         this.apiToken = "bnogeNqiRMUmsnY9cW69O8BarvgTfSqdqxGfAp8X";
     }
@@ -17,10 +15,8 @@ class Noticias {
         const url = this.url + "?api_token=" + this.apiToken
             + "&search=" + encodeURIComponent(this.busqueda) + "&language=es";
         try {
-            // fetch() devuelve una promesa que se resuelve con un objeto Response
             const respuesta = await fetch(url);
             if (!respuesta.ok) throw new Error("TheNewsApi ha respondido con el código " + respuesta.status);
-            // Objeto JSON devuelto por el servicio web
             this.datos = await respuesta.json();
             this.procesarInformacion();
             this.mostrarNoticias();
@@ -30,7 +26,6 @@ class Noticias {
     }
 
     procesarInformacion() {
-        // Cada noticia del array data: titular, entradilla y enlace a la fuente
         this.noticias = [];
         for (const i in this.datos.data) {
             this.noticias.push({
@@ -62,7 +57,6 @@ class Noticias {
             seccion.append(articulo);
         }
 
-        // La sección va al final de main, después del carrusel de imágenes
         $("main").append(seccion);
     }
 

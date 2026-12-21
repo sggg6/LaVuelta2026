@@ -53,7 +53,7 @@
     </podcasts>
 
     <!-- Coordenadas y altitudes: trazado GPS publicado por cyclingstage.com (stage-15-route.kml), recortado en el desvío del km 52 de la etapa acortada.
-         Distancias: los puertos y el sprint usan los km oficiales (Forestal 34,5; Artafi 73,5; sprint 78,5; meta 110,2); en los puntos son aproximadas (interpoladas entre esos hitos) -->
+         Distancias: los puertos y el sprint usan los km oficiales del itinerario modificado de lavuelta.es (Forestal 34,5; Artafi 73,6; sprint bonificado 78,9; meta 110,2); Posadas usa el km 18,4 del libro de ruta; el resto de puntos son aproximadas (interpoladas entre esos hitos) -->
     <hitos>
         <hito tipo="puerto" categoria="tercera">
             <nombre>Puerto de la Forestal</nombre>
@@ -71,16 +71,16 @@
                 <latitud unidades="grados">37.94264</latitud>
                 <altitud unidades="m">525</altitud>
             </coordenadas>
-            <distancia unidades="km">73.5</distancia>
+            <distancia unidades="km">73.6</distancia>
         </hito>
-        <hito tipo="sprint-intermedio">
+        <hito tipo="sprint-intermedio" categoria="bonificado">
             <nombre>Sprint intermedio</nombre>
             <coordenadas>
                 <longitudGeo unidades="grados">-4.90932</longitudGeo>
                 <latitud unidades="grados">37.93057</latitud>
                 <altitud unidades="m">387</altitud>
             </coordenadas>
-            <distancia unidades="km">78.5</distancia>
+            <distancia unidades="km">78.9</distancia>
         </hito>
     </hitos>
 
@@ -130,12 +130,13 @@
             <distancia unidades="km">16.5</distancia>
         </punto>
         <punto>
+            <nombre>Posadas</nombre>
             <coordenadas>
                 <longitudGeo unidades="grados">-5.10433</longitudGeo>
                 <latitud unidades="grados">37.80571</latitud>
                 <altitud unidades="m">92</altitud>
             </coordenadas>
-            <distancia unidades="km">19.8</distancia>
+            <distancia unidades="km">18.4</distancia>
         </punto>
         <punto>
             <coordenadas>
