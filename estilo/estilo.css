@@ -111,6 +111,14 @@ main h2, main h3, main h4 {
 /* Especificidad: 011 */
 input[type="search"] {
     border: none;
+    font-size: 1.2em;
+}
+
+/* Especificidad: 002 */
+header > button {
+    color: var(--color-negro);
+    background-color: var(--color-secundario);
+    font-size: 2em;
 }
 
 /* Especificidad: 001 */
