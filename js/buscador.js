@@ -7,10 +7,15 @@
 class Buscador {
     constructor() {
         const lupa = document.querySelector("search label img");
-        lupa.addEventListener("click", this.buscar.bind(this));
+        lupa.addEventListener("click", this.pulsarLupa.bind(this));
 
         this.entrada = document.querySelector("search input");
         this.entrada.addEventListener("keypress", this.pulsarTecla.bind(this));
+    }
+
+    pulsarLupa(event) {
+        event.preventDefault();
+        this.buscar();
     }
 
     pulsarTecla(event) {
