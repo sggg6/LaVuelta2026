@@ -1,5 +1,5 @@
 // etapa.js
-// Información de la etapa 15 de La Vuelta 2026 leída del archivo local etapaEsquema.xml con la API File de HTML5
+// Lee etapaEsquema.xml con la API File y muestra la etapa y el mapa
 // Version 1.0 20/11/2026 Samuel García García - UO307097
 
 "use strict";

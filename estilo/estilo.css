@@ -27,12 +27,9 @@
 /*  Secundario / negro:      14.54:1  AAA */
 /*  Principal  / secundario: 11.03:1  AAA */
 /* --------------------------------------*/
-/*  Las combinaciones que no cumplen     */
-/*  (principal-negro y secundario-blanco)*/
-/*  no se utilizan nunca juntas en el    */
-/*  proyecto: sobre el color principal   */
-/*  el texto es siempre blanco y sobre   */
-/*  el secundario siempre negro.         */
+/*  Los dos pares que dan NO no los uso. */
+/*  Sobre el principal pongo blanco y    */
+/*  sobre el secundario, negro.          */
 /* ***************************************/
 
 /* Especificidad: 010 */

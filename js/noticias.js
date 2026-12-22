@@ -1,5 +1,5 @@
 // noticias.js
-// Noticias de La Vuelta 2026 y del equipo Red Bull - BORA - Hansgrohe obtenidas del servicio web TheNewsApi con fetch()
+// Noticias de La Vuelta y del equipo sacadas de TheNewsApi
 // Version 1.0 20/11/2026 Samuel García García - UO307097
 
 "use strict";

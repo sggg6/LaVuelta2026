@@ -1,14 +1,9 @@
 # xml2kml.py
 # -*- coding: utf-8 -*-
 """
-Genera el archivo etapa.kml (planimetría de la etapa) a partir de etapaEsquema.xml
-- Salida y meta en rojo
-- Puertos de montaña en verde
-- Sprints intermedios en azul
-- Puntos anónimos en amarillo
-- Recorrido de la etapa como una línea
-Se usan obligatoriamente expresiones XPath para obtener los datos del XML.
-Programa totalmente orientado a objetos.
+Pasa los puntos de etapaEsquema.xml a etapa.kml para verlos en Google Earth
+Salida y meta en rojo, puertos en verde, sprints en azul y el resto en amarillo
+Los datos se leen con XPath
 @version 1.0 Octubre/2026
 """
 import xml.etree.ElementTree as ET
@@ -16,12 +11,11 @@ import xml.etree.ElementTree as ET
 
 class Kml(object):
     """
-    Genera archivo KML con puntos y líneas (basado en 02020-KML.py)
+    Basada en 02020-KML.py
     """
     def __init__(self, nombre):
         """
-        Crea el elemento raíz, el espacio de nombres y los estilos de colores
-        Colores KML en formato aabbggrr
+        Los colores del KML van en orden aabbggrr
         """
         self.raiz = ET.Element('kml', xmlns="http://www.opengis.net/kml/2.2")
         self.doc = ET.SubElement(self.raiz, 'Document')
@@ -32,9 +26,6 @@ class Kml(object):
         self.addEstilo('amarillo', 'ff00ffff')
 
     def addEstilo(self, id, color):
-        """
-        Añade un estilo <Style> con color para los puntos y las líneas
-        """
         estilo = ET.SubElement(self.doc, 'Style', id=id)
         icono = ET.SubElement(estilo, 'IconStyle')
         ET.SubElement(icono, 'color').text = color
@@ -45,9 +36,6 @@ class Kml(object):
         ET.SubElement(linea, 'width').text = '5'
 
     def addPlacemark(self, nombre, descripcion, long, lat, alt, modoAltitud, estilo):
-        """
-        Añade un elemento <Placemark> con puntos <Point>
-        """
         pm = ET.SubElement(self.doc, 'Placemark')
         ET.SubElement(pm, 'name').text = nombre
         ET.SubElement(pm, 'description').text = descripcion
@@ -57,9 +45,6 @@ class Kml(object):
         ET.SubElement(punto, 'coordinates').text = '{},{},{}'.format(long, lat, alt)
 
     def addLineString(self, nombre, extrude, tesela, listaCoordenadas, modoAltitud, estilo):
-        """
-        Añade un elemento <Placemark> con líneas <LineString>
-        """
         pm = ET.SubElement(self.doc, 'Placemark')
         ET.SubElement(pm, 'name').text = nombre
         ET.SubElement(pm, 'styleUrl').text = '#' + estilo
@@ -70,9 +55,6 @@ class Kml(object):
         ET.SubElement(ls, 'coordinates').text = listaCoordenadas
 
     def escribir(self, nombreArchivoKML):
-        """
-        Escribe el archivo KML con declaración y codificación
-        """
         arbol = ET.ElementTree(self.raiz)
         ET.indent(arbol)
         arbol.write(nombreArchivoKML, encoding='utf-8', xml_declaration=True)
@@ -80,13 +62,10 @@ class Kml(object):
 
 class Etapa(object):
     """
-    Lee el archivo XML de la etapa y obtiene sus datos con expresiones XPath
+    Datos de la etapa sacados del XML con XPath
     """
     def __init__(self, archivoXML):
-        """
-        Lee el archivo XML y genera en memoria el árbol DOM
-        """
-        self.ns = '{http://www.uniovi.es}'  # prefijo de los elementos del XML esquema
+        self.ns = '{http://www.uniovi.es}'
         try:
             self.arbol = ET.parse(archivoXML)
         except IOError:
@@ -99,20 +78,14 @@ class Etapa(object):
 
     def xpath(self, expresion):
         """
-        Sustituye 'u:' por el prefijo del espacio de nombres y evalúa la expresión XPath
+        Cambia u: por el espacio de nombres antes de buscar
         """
         return self.raiz.findall(expresion.replace('u:', self.ns))
 
     def texto(self, nodo, expresion):
-        """
-        Devuelve el texto del nodo obtenido con una expresión XPath relativa
-        """
         return nodo.find(expresion.replace('u:', self.ns)).text.strip()
 
     def coordenadas(self, nodo):
-        """
-        Devuelve (longitud, latitud, altitud) de un nodo que tenga <coordenadas>
-        """
         long = self.texto(nodo, './u:coordenadas/u:longitudGeo')
         lat = self.texto(nodo, './u:coordenadas/u:latitud')
         alt = self.texto(nodo, './u:coordenadas/u:altitud')
@@ -145,7 +118,7 @@ class Etapa(object):
 
     def nombreOpcional(self, nodo, porDefecto):
         """
-        Devuelve el nombre del nodo si lo tiene (en los puntos es opcional)
+        No todos los puntos tienen nombre
         """
         hijos = nodo.findall('./' + self.ns + 'nombre')
         if len(hijos) > 0:
@@ -154,17 +127,11 @@ class Etapa(object):
 
 
 class Xml2Kml(object):
-    """
-    Genera etapa.kml a partir de etapaEsquema.xml
-    """
     def __init__(self, archivoXML, archivoKML):
         self.archivoXML = archivoXML
         self.archivoKML = archivoKML
 
     def puntoMapa(self, kml, etapa, nodo, nombre, descripcion, estilo):
-        """
-        Añade un punto al KML con las coordenadas del nodo
-        """
         long, lat, alt = etapa.coordenadas(nodo)
         kml.addPlacemark(nombre, descripcion, long, lat, alt, 'clampToGround', estilo)
 

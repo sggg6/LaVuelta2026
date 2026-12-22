@@ -1,5 +1,5 @@
 // carrusel.js
-// Carrusel de fotografías de La Vuelta 2026 obtenidas del servicio web de Flickr con jQuery
+// Carrusel con fotos de La Vuelta 2026 de Flickr
 // Version 1.0 13/11/2026 Samuel García García - UO307097
 
 "use strict";

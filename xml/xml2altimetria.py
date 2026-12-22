@@ -1,14 +1,10 @@
 # xml2altimetria.py
 # -*- coding: utf-8 -*-
 """
-Genera el archivo altimetria.svg (perfil altimétrico de la etapa) a partir de etapaEsquema.xml
-- Polilínea cerrada y rellena de rojo con los puntos (distancia, altitud) de la etapa
-- Ejes con escala horizontal (km) y vertical (m)
-- Nombres de la salida, la meta, los hitos y los puntos con nombre en texto vertical
-- Iconos de los hitos (puerto con su categoría, sprint y bonificación)
-- Desnivel positivo en horizontal debajo del perfil
-Se usan obligatoriamente expresiones XPath para obtener los datos del XML.
-Programa totalmente orientado a objetos.
+Saca de etapaEsquema.xml el perfil de la etapa y lo dibuja en altimetria.svg
+Los datos se leen con XPath
+Después de ejecutarlo hay que poner a mano en el svg:
+viewBox="0 0 1000 600" width="640" height="384"
 @version 1.0 Octubre/2026
 """
 import xml.etree.ElementTree as ET
@@ -16,12 +12,9 @@ import xml.etree.ElementTree as ET
 
 class Svg(object):
     """
-    Genera archivos SVG con líneas, polilíneas y texto (basado en 02030-SVG.py)
+    Basada en 02030-SVG.py
     """
     def __init__(self, ancho, alto):
-        """
-        Crea el elemento raíz, el espacio de nombres y la versión
-        """
         self.raiz = ET.Element('svg', xmlns="http://www.w3.org/2000/svg", version="2.0",
                                width=str(ancho), height=str(alto))
 
@@ -49,9 +42,6 @@ class Svg(object):
                        'font-size': fontSize, 'style': style}).text = texto
 
     def escribir(self, nombreArchivoSVG):
-        """
-        Escribe el archivo SVG con declaración y codificación
-        """
         arbol = ET.ElementTree(self.raiz)
         ET.indent(arbol)
         arbol.write(nombreArchivoSVG, encoding='utf-8', xml_declaration=True)
@@ -59,13 +49,10 @@ class Svg(object):
 
 class Etapa(object):
     """
-    Lee el archivo XML de la etapa y obtiene sus datos con expresiones XPath
+    Datos de la etapa sacados del XML con XPath
     """
     def __init__(self, archivoXML):
-        """
-        Lee el archivo XML y genera en memoria el árbol DOM
-        """
-        self.ns = '{http://www.uniovi.es}'  # prefijo de los elementos del XML esquema
+        self.ns = '{http://www.uniovi.es}'
         try:
             self.arbol = ET.parse(archivoXML)
         except IOError:
@@ -78,7 +65,7 @@ class Etapa(object):
 
     def xpath(self, expresion):
         """
-        Sustituye 'u:' por el prefijo del espacio de nombres y evalúa la expresión XPath
+        Cambia u: por el espacio de nombres antes de buscar
         """
         return self.raiz.findall(expresion.replace('u:', self.ns))
 
@@ -93,8 +80,7 @@ class Etapa(object):
 
     def perfil(self):
         """
-        Devuelve una lista de (distancia km, altitud m, nombre) ordenada por distancia:
-        salida, hitos, puntos y meta
+        Lista de (km, altitud, nombre) ordenada por km
         """
         salida = self.xpath('./u:salida')[0]
         meta = self.xpath('./u:meta')[0]
@@ -113,7 +99,7 @@ class Etapa(object):
 
     def hitos(self):
         """
-        Devuelve una lista de (distancia km, altitud m, tipo, categoria) de los hitos de la etapa
+        Lista de (km, altitud, tipo, categoria)
         """
         datos = []
         for hito in self.xpath('./u:hitos/u:hito'):
@@ -133,9 +119,6 @@ class Etapa(object):
 
 
 class Xml2Altimetria(object):
-    """
-    Genera altimetria.svg a partir de etapaEsquema.xml
-    """
     def __init__(self, archivoXML, archivoSVG):
         self.archivoXML = archivoXML
         self.archivoSVG = archivoSVG
@@ -202,13 +185,12 @@ class Xml2Altimetria(object):
                     'Verdana', '14', 'font-weight: bold; text-anchor: middle')
 
         svg.escribir(self.archivoSVG)
+        print('Creado el archivo: ', self.archivoSVG)
 
     def iconosHito(self, svg, x, tipo, categoria):
         """
-        Dibuja los iconos de un hito, uno debajo de otro:
-        - Puerto: triángulo verde con la categoría (1, 2, 3 o E de especial)
-        - Sprint intermedio: rectángulo azul con el texto SP
-        - Bonificado (puerto o sprint): rectángulo amarillo con el texto B
+        Puertos: triángulo verde con la categoría. Sprints: SP en azul
+        Si es bonificado se añade una B amarilla debajo
         """
         y = 45
         if tipo == 'puerto':
@@ -228,7 +210,6 @@ class Xml2Altimetria(object):
             svg.addRect('{:.1f}'.format(x - 12), str(y), '24', '20', 'gold', '1', 'black')
             svg.addText('B', '{:.1f}'.format(x), str(y + 15),
                         'Verdana', '11', 'font-weight: bold; text-anchor: middle')
-        print('Creado el archivo: ', self.archivoSVG)
 
 
 if __name__ == "__main__":

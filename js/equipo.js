@@ -1,5 +1,5 @@
 // equipo.js
-// Información del equipo Red Bull - BORA - Hansgrohe en La Vuelta 2026
+// Datos y alineación del Red Bull - BORA - Hansgrohe
 // Version 2.0 06/11/2026 Samuel García García - UO307097
 
 "use strict";
