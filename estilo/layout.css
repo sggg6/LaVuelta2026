@@ -49,8 +49,15 @@ div:has(search) {
 
 /* Especificidad: 001 */
 search {
-    border: 0.1em solid;
+    border: 0.15em solid;
     border-color: var(--color-principal);
+    padding: 0.3em;
+}
+
+/* Especificidad: 002 */
+search img {
+    width: 1.5em;
+    height: 1.5em;
 }
 
 /* Especificidad: 004 */

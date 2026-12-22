@@ -1,6 +1,6 @@
 // buscador.js
 // Buscador de contenidos del documento actual del proyecto LaVuelta2026
-// Version 1.0 06/11/2026 Samuel García García - UO307097
+// Version 1.1 22/12/2026 Samuel García García - UO307097
 
 "use strict";
 
@@ -42,7 +42,16 @@ class Buscador {
                     resultado.parentElement.innerHTML = new_text;
                 }
             });
+
+            this.irAlPrimerResultado();
         }
+    }
+
+    irAlPrimerResultado() {
+        let primera = document.querySelector("main mark");
+        if (primera == null) primera = document.querySelector("mark");
+
+        if (primera != null) primera.scrollIntoView();
     }
 
     limpiar_busqueda() {
