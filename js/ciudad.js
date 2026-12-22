@@ -1,5 +1,5 @@
 // ciudad.js
-// Información de la ciudad de salida de la etapa 15 de La Vuelta 2026 (Palma del Río)
+// Datos y tiempo de Palma del Río, salida de la etapa 15
 // Samuel García García - UO307097
 "use strict";
 

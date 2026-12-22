@@ -23,7 +23,7 @@ body {
         "contenido"
         "pie";
     grid-template-rows: auto auto auto 1fr auto;
-    /* Una única columna con el ancho de la ventana: sin ella la columna crece hasta el contenido más ancho (el formulario de 40rem) y en los móviles aparece desplazamiento horizontal */
+    /* sin esto el formulario de juegos se sale por la derecha en el móvil */
     grid-template-columns: 100%;
 }
 
@@ -36,7 +36,8 @@ header {
     padding: 0 1em;
 }
 
-/* Herramientas (buscador y enlace Admin): fila con Flexbox en el mismo sitio que ocupaba el buscador */
+/* ----------- Herramientas: buscador y Admin ----------- */
+
 /* Especificidad: 002 */
 div:has(search) {
     grid-area: herramientas;

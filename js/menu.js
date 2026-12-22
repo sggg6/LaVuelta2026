@@ -1,5 +1,5 @@
 // menu.js
-// Menú de navegación para dispositivos móviles del proyecto LaVuelta2026
+// Menú para tabletas y móviles
 // Version 1.0 06/11/2026 Samuel García García - UO307097
 
 "use strict";

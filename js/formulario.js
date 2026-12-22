@@ -1,5 +1,5 @@
 // formulario.js
-// Análisis de las respuestas del juego «¿Conoces la etapa?» de juegos.html
+// Corrige las respuestas del juego de la etapa
 // Version 1.0 06/11/2026 Samuel García García - UO307097
 
 "use strict";
